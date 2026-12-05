@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<title>preview</title>
+<style>
+  html,body{margin:0;background:#e8e6e1;font:12px/1.5 -apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;}
+  #wrap{display:flex;align-items:flex-start;gap:18px;padding:18px;}
+  #phone{position:relative;width:var(--w);height:var(--h);flex:0 0 auto;background:#fff;
+    box-shadow:0 6px 30px rgba(0,0,0,.18);overflow:hidden;}
+  #phone iframe{width:100%;height:100%;border:0;display:block;background:#fff;}
+  #dbg{max-width:520px;white-space:pre-wrap;color:#333;font-family:ui-monospace,monospace;font-size:11px;}
+</style></head>
+<body>
+<div id="wrap">
+  <div id="phone"><iframe id="fr" title="preview"></iframe></div>
+  <pre id="dbg"></pre>
+</div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var u = q.get("u") || "/app/";
+  var w = q.get("w") || "375";
+  var h = q.get("h") || "812";
+  var dbg = q.get("dbg") === "1";
+  document.documentElement.style.setProperty("--w", w + "px");
+  document.documentElement.style.setProperty("--h", h + "px");
+  var fr = document.getElementById("fr");
+  var errors = [];
+  fr.addEventListener("load", function(){
+    try {
+      var win = fr.contentWindow, doc = fr.contentDocument;
+      win.addEventListener("error", function(e){ errors.push("ERR " + (e.message || e.type)); });
+      win.addEventListener("unhandledrejection", function(e){ errors.push("REJ " + (e.reason && e.reason.message || e.reason)); });
+    } catch(e){}
+    if (!dbg) return;
+    setTimeout(function(){
+      try {
+        var d = fr.contentDocument;
+        var lock = d.getElementById("lock"), app = d.getElementById("app");
+        var inner = fr.contentDocument.querySelector("iframe");
+        var info = {
+          url: fr.contentWindow.location.href,
+          lockHidden: lock ? lock.hidden : "no #lock",
+          appHidden: app ? app.hidden : "no #app",
+          title: fr.contentDocument.title,
+          scrollH: fr.contentDocument.documentElement.scrollHeight,
+          viewport: fr.contentWindow.innerWidth + "x" + fr.contentWindow.innerHeight,
+          innerFrames: fr.contentDocument.querySelectorAll("iframe").length,
+          errors: errors
+        };
+        if (inner) {
+          try {
+            info.inner = {
+              url: inner.contentWindow.location.href,
+              lockHidden: (inner.contentDocument.getElementById("lock") || {}).hidden,
+              appHidden: (inner.contentDocument.getElementById("app") || {}).hidden
+            };
+          } catch(e){ info.inner = "cross-origin"; }
+        }
+        if (fr.contentWindow.navigator.serviceWorker) {
+          fr.contentWindow.navigator.serviceWorker.getRegistrations().then(function(rs){
+            info.sw = { count: rs.length, scopes: rs.map(function(r){ return r.scope; }),
+                        active: rs.map(function(r){ return r.active && r.active.state; }) };
+            document.getElementById("dbg").textContent = JSON.stringify(info, null, 1);
+          });
+        }
+        document.getElementById("dbg").textContent = JSON.stringify(info, null, 1);
+      } catch(e) {
+        document.getElementById("dbg").textContent = "dbg fail: " + e.message;
+      }
+    }, 3500);
+  });
+  var sy = q.get("sy");
+  if (sy) {
+    setTimeout(function(){
+      try {
+        var doc = fr.contentDocument;
+        var inner = doc.querySelector(".pane.on iframe") || doc.querySelector("iframe");
+        if (inner && inner.contentWindow) inner.contentWindow.scrollTo(0, parseInt(sy, 10));
+        else doc.defaultView.scrollTo(0, parseInt(sy, 10));
+      } catch(e) {}
+    }, 4200);
+  }
+  fr.src = u;
+})();
+</script>
+</body></html>

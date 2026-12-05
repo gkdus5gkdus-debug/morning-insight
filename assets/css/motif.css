@@ -1,0 +1,119 @@
+/* ══════════════════════════════════════════════════════════════
+   MOTIF — 공통 디자인 원칙
+   · 종이 흰 바탕(#FFFFFF) · 크림(#F7F6F2) · 검정 괘선 · Pretendard 제호
+   · 포인트는 검정과 네이비 두 색만. 경고만 레드.
+   · 이모지 없이 번호(01, 02)와 타이포그래피로 위계를 만든다.
+   ══════════════════════════════════════════════════════════════ */
+:root{
+  --ink:#111111;
+  --body:#333333;
+  --muted:#666666;
+  --pale:#9a9a94;
+  --line:#e5e3dc;
+  --line-soft:#f0eee8;
+  --paper:#ffffff;
+  --cream:#f7f6f2;
+  --navy:#1b3b6f;
+  --navy-soft:#eef1f6;
+  --red:#b3261e;
+  --red-soft:#fbf6f5;
+  --sans:"Pretendard Variable","Pretendard","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;scrollbar-width:none;-ms-overflow-style:none;}
+html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none;}
+body{
+  background:var(--paper);color:var(--body);
+  font-family:var(--sans);font-size:15px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom));
+}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;cursor:pointer;}
+b,strong{font-weight:700;color:var(--ink);}
+a{color:inherit;}
+.num{font-variant-numeric:tabular-nums;}
+
+/* ── 제호 ─────────────────────────────────────────────── */
+.mk-hero{padding:18px 18px 0;}
+.mk-hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.mk-kicker{font-size:9px;letter-spacing:.28em;color:var(--pale);text-transform:uppercase;}
+.mk-hero h1{font-family:var(--sans);font-size:26px;font-weight:700;color:var(--ink);
+  margin-top:8px;letter-spacing:-.01em;line-height:1.18;}
+.mk-hero .mk-meta{margin-top:5px;font-size:12px;color:var(--muted);letter-spacing:-.01em;}
+.mk-hero .mk-meta b{color:var(--ink);font-weight:600;}
+
+/* ── 서브탭 (스티키, 글자만) ───────────────────────────── */
+.mk-subtabs{
+  position:sticky;top:0;z-index:30;display:grid;
+  margin-top:14px;background:rgba(255,255,255,.97);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.mk-subtab{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  padding:9px 2px 8px;margin-bottom:-1px;
+  font-size:12.5px;font-weight:700;color:var(--pale);letter-spacing:-.03em;
+  border-bottom:2px solid transparent;
+}
+.mk-subtab .s{font-size:9.5px;font-weight:500;color:#bfbdb6;letter-spacing:-.01em;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.mk-subtab.on{color:var(--ink);border-bottom-color:var(--ink);}
+.mk-subtab.on .s{color:var(--muted);}
+
+/* ── 섹션 · 아코디언 ──────────────────────────────────── */
+summary{list-style:none;}
+summary::-webkit-details-marker{display:none;}
+summary::marker{content:"";}
+section.blk{margin-top:24px;padding:0 18px;}
+.sec{display:flex;align-items:baseline;gap:8px;padding-bottom:7px;border-bottom:1px solid var(--ink);
+  font-size:13px;font-weight:700;color:var(--ink);letter-spacing:-.01em;}
+.sec .n{font-size:9px;font-weight:400;letter-spacing:.16em;color:var(--pale);}
+.sec .r{margin-left:auto;font-size:11px;font-weight:400;color:var(--muted);letter-spacing:-.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52%;}
+details.acc{margin-top:24px;padding:0 18px;}
+details.acc>summary.sec{list-style:none;cursor:pointer;}
+details.acc>summary.sec::-webkit-details-marker{display:none;}
+.chev{width:7px;height:7px;margin-left:6px;margin-bottom:2px;flex:0 0 7px;
+  border-right:1.2px solid var(--pale);border-bottom:1.2px solid var(--pale);
+  transform:rotate(45deg);transition:transform .18s;align-self:center;}
+details[open]>summary .chev{transform:rotate(-135deg);margin-bottom:-2px;}
+.acc-body{padding-top:4px;}
+details.sub{border-top:1px solid var(--line-soft);}
+details.sub>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:11px 0 10px;
+  cursor:pointer;font-size:12.5px;color:var(--ink);font-weight:600;letter-spacing:-.01em;}
+details.sub>summary::-webkit-details-marker{display:none;}
+details.sub>summary .m{margin-left:auto;font-size:10.5px;color:var(--pale);font-weight:400;}
+details.sub .sub-body{padding:0 0 10px;}
+
+/* ── 칩 · 필터 ────────────────────────────────────────── */
+.chips{display:flex;gap:6px;overflow-x:auto;padding:11px 18px 2px;scrollbar-width:none;}
+.chips::-webkit-scrollbar{display:none;}
+.chip{flex:0 0 auto;padding:5px 10px;border:1px solid var(--line);
+  font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:-.02em;white-space:nowrap;}
+.chip .c{margin-left:4px;font-size:9.5px;color:var(--pale);font-weight:400;}
+.chip.on{border-color:var(--ink);background:var(--ink);color:#fff;}
+.chip.on .c{color:#cfcfcf;}
+
+/* ── 버튼 ─────────────────────────────────────────────── */
+.mk-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:12px 16px;border:1px solid var(--ink);background:var(--ink);color:#fff;
+  font-size:13px;font-weight:600;letter-spacing:-.01em;}
+.mk-btn.ghost{background:transparent;color:var(--ink);}
+.mk-btn.line{border-color:var(--line);color:var(--ink);background:#fff;}
+.mk-btn:disabled{opacity:.35;}
+.mk-btn.mini{padding:7px 11px;font-size:11.5px;}
+
+/* ── 공통 텍스트 ──────────────────────────────────────── */
+.note{font-size:11.5px;line-height:1.6;color:var(--muted);letter-spacing:-.01em;}
+.kv{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  padding:9px 0;border-bottom:1px solid var(--line-soft);}
+.kv .k{font-size:12.5px;color:var(--ink);}
+.kv .v{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums;}
+.tag{display:inline-block;font-size:9px;letter-spacing:.14em;color:var(--navy);
+  border:1px solid #d5dde8;padding:0 5px;line-height:1.7;margin-bottom:4px;}
+.tag.red{color:var(--red);border-color:#eddad7;}
+
+/* ── 빈 상태 ──────────────────────────────────────────── */
+.empty{padding:28px 18px;text-align:center;}
+.empty h3{font-family:var(--sans);font-size:16px;font-weight:500;color:var(--ink);}
+.empty p{margin-top:6px;font-size:12px;color:var(--muted);}

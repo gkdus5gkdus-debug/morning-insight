@@ -1,0 +1,8 @@
+build/
+.env
+.env.*
+*.pem
+*.key
+.motif_pass
+*.plain.json
+*_raw.*

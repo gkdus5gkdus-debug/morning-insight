@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex, nofollow">
+<title>커리어 데스크 · PRIVATE</title>
+<link rel="stylesheet" href="../assets/css/motif.css?v=2">
+<style>
+[hidden]{display:none!important;}
+/* ── 잠금 ─────────────────────────────────────────────── */
+#lock{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:34px 26px;background:var(--paper);}
+.lk-brand{font-family:var(--sans);font-size:15px;font-weight:700;letter-spacing:.20em;color:var(--ink);}
+.lk-kicker{margin-top:10px;padding-top:10px;border-top:1px solid var(--ink);width:180px;text-align:center;
+  font-size:9px;letter-spacing:.30em;color:var(--pale);}
+.lk-h1{font-family:var(--sans);font-size:26px;font-weight:700;color:var(--ink);margin-top:26px;}
+.lk-msg{margin-top:8px;font-size:12.5px;color:var(--muted);text-align:center;}
+.lk-form{margin-top:20px;width:100%;max-width:300px;}
+.pin{width:100%;padding:13px 12px;border:1px solid var(--ink);background:#fff;font-family:inherit;
+  font-size:17px;letter-spacing:.04em;text-align:center;color:var(--ink);outline:none;}
+.pin::placeholder{color:#cfcfcf;letter-spacing:-.01em;font-size:13px;}
+.lk-btn{width:100%;margin-top:9px;padding:12px;background:var(--ink);color:#fff;font-size:13px;letter-spacing:.12em;}
+.lk-err{min-height:18px;margin-top:10px;font-size:12px;color:var(--red);text-align:center;}
+.lk-foot{margin-top:26px;font-size:10.5px;color:var(--pale);text-align:center;line-height:1.7;}
+
+/* ── 오늘 ─────────────────────────────────────────────── */
+.theme{padding:16px 18px 0;}
+.theme .k{font-size:9px;letter-spacing:.24em;color:var(--pale);}
+.theme .t{font-family:var(--sans);font-size:18px;line-height:1.45;color:var(--ink);margin-top:7px;letter-spacing:-.01em;}
+.stats{display:flex;margin:14px 18px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);}
+.stats div{flex:1;padding:10px 0 11px;}
+.stats div+div{border-left:1px solid var(--line);padding-left:12px;}
+.stats b{display:block;font-size:19px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.2;}
+.stats b small{font-size:10px;font-weight:500;color:var(--muted);margin-left:2px;}
+.stats span{display:block;margin-top:2px;font-size:10.5px;color:var(--muted);letter-spacing:-.01em;}
+
+.routine{padding:2px 0 0;}
+.rt{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid var(--line-soft);cursor:pointer;}
+.rt .box{flex:0 0 15px;width:15px;height:15px;border:1px solid #c9c6bd;margin-top:2px;position:relative;}
+.rt.on .box{background:var(--ink);border-color:var(--ink);}
+.rt.on .box:after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;
+  border-right:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(40deg);}
+.rt .tt{flex:1;font-size:12.5px;line-height:1.55;color:var(--ink);letter-spacing:-.01em;}
+.rt.on .tt{color:var(--pale);text-decoration:line-through;text-decoration-color:#d6d3ca;}
+.rt .mm{font-size:10.5px;color:var(--pale);font-variant-numeric:tabular-nums;padding-top:2px;}
+.rtbar{display:flex;align-items:center;gap:8px;margin-top:10px;}
+.rtbar .track{flex:1;height:5px;background:#e2e5ec;}
+.rtbar .track i{display:block;height:100%;background:var(--ink);}
+.rtbar span{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;}
+
+/* 오늘의 공고 카드 */
+.jmini{display:block;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--line-soft);}
+.jmini-top{display:flex;align-items:baseline;gap:7px;}
+.jmini-co{font-size:11px;color:var(--muted);letter-spacing:-.01em;}
+.jmini-score{margin-left:auto;font-size:12px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;}
+.jmini-score.low{color:var(--muted);}
+.jmini-t{font-size:14px;color:var(--ink);font-weight:600;letter-spacing:-.02em;margin-top:3px;line-height:1.4;}
+.jmini-s{margin-top:3px;font-size:11.5px;color:var(--muted);line-height:1.55;letter-spacing:-.01em;}
+
+/* ── 공고 ─────────────────────────────────────────────── */
+.searchwrap{padding:12px 18px 0;}
+.search{width:100%;padding:10px 12px;border:1px solid var(--line);background:#fff;
+  font-size:13px;color:var(--ink);outline:none;}
+.search::placeholder{color:#bdbab2;}
+.search:focus{border-color:var(--ink);}
+.job{padding:0 18px;}
+.jobcard{border-bottom:1px solid var(--line);padding:14px 0 12px;}
+.jtop{display:flex;align-items:flex-start;gap:10px;cursor:pointer;}
+.jscore{flex:0 0 38px;text-align:center;padding-top:1px;}
+.jscore b{display:block;font-size:19px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.03em;}
+.jscore span{display:block;font-size:8px;letter-spacing:.08em;color:var(--pale);margin-top:2px;}
+.jmain{flex:1;min-width:0;}
+.jco{font-size:10.5px;letter-spacing:.02em;color:var(--muted);}
+.jtitle{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.35;margin-top:1px;}
+.jline{font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:4px;letter-spacing:-.01em;}
+.jstatus{display:inline-block;margin-top:6px;font-size:9.5px;letter-spacing:.06em;color:var(--navy);
+  border:1px solid #d5dde8;padding:1px 6px;line-height:1.6;}
+.jstatus.none{color:var(--pale);border-color:var(--line);}
+.jchev{flex:0 0 8px;margin-top:8px;}
+.jbody{padding-top:2px;}
+.jsec{font-size:10px;letter-spacing:.16em;color:var(--pale);margin:14px 0 4px;}
+ul.req{list-style:none;}
+ul.req li{position:relative;padding:7px 0 7px 12px;border-bottom:1px solid #f4f3ef;
+  font-size:11.5px;line-height:1.6;color:#3a3a38;letter-spacing:-.01em;}
+ul.req li:before{content:"";position:absolute;left:0;top:14px;width:4px;height:1px;background:var(--pale);}
+ul.why li:before{background:var(--navy);}
+.gap{padding:10px 0;border-bottom:1px solid #f4f3ef;}
+.gap .g{font-size:12px;font-weight:700;color:var(--red);letter-spacing:-.01em;line-height:1.45;}
+.gap .f{font-size:11.5px;color:#3f3f3d;line-height:1.6;margin-top:3px;letter-spacing:-.01em;}
+.kws{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+.kw{font-size:10px;color:var(--muted);border:1px solid var(--line);padding:2px 6px;letter-spacing:-.01em;}
+.statusbar{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px;}
+.sbtn{padding:6px 9px;border:1px solid var(--line);font-size:11px;color:var(--muted);letter-spacing:-.02em;}
+.sbtn.on{background:var(--ink);border-color:var(--ink);color:#fff;}
+.jgo{display:inline-block;margin-top:10px;font-size:11px;color:var(--navy);text-decoration:underline;
+  text-underline-offset:3px;letter-spacing:-.01em;}
+
+/* ── 레쥬메 ───────────────────────────────────────────── */
+.selwrap{display:flex;gap:6px;overflow-x:auto;padding:12px 18px 2px;scrollbar-width:none;}
+.selwrap::-webkit-scrollbar{display:none;}
+.resume{padding:0 18px;}
+.rname{font-family:var(--sans);font-size:21px;color:var(--ink);letter-spacing:-.01em;margin-top:16px;}
+.rtag{font-size:11.5px;color:var(--muted);margin-top:3px;letter-spacing:-.01em;}
+.rsum{margin-top:10px;padding-left:0;}
+.rsum p{font-size:12px;line-height:1.62;color:#3a3a38;letter-spacing:-.01em;padding:5px 0;border-bottom:1px solid #f4f3ef;}
+.skill{padding:9px 0;border-bottom:1px solid #f4f3ef;}
+.skill b{font-size:12.5px;letter-spacing:-.01em;}
+.skill p{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.55;}
+.exp{padding:10px 0;border-bottom:1px solid #f4f3ef;}
+.exp .org{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+.exp .org b{font-size:13px;letter-spacing:-.01em;}
+.exp .org span{font-size:10.5px;color:var(--pale);white-space:nowrap;}
+.exp .where{font-size:10.5px;color:var(--muted);margin-top:1px;}
+.eng{padding:9px 0;border-bottom:1px solid #f4f3ef;}
+.eng .c{font-size:12px;color:var(--ink);font-weight:600;letter-spacing:-.01em;}
+.eng .p{font-size:10.5px;color:var(--pale);margin-top:1px;}
+.eng .r{font-size:11px;color:var(--navy);margin-top:1px;}
+.eng ul{list-style:none;margin-top:5px;}
+.eng ul li{position:relative;padding:3px 0 3px 11px;font-size:11.5px;line-height:1.58;color:#3f3f3d;letter-spacing:-.01em;}
+.eng ul li:before{content:"";position:absolute;left:0;top:10px;width:3px;height:3px;background:var(--pale);}
+
+/* 맞춤 */
+.tbox{border:1px solid var(--ink);padding:12px 13px;margin-top:12px;background:var(--cream);}
+.tbox .k{font-size:9px;letter-spacing:.2em;color:var(--pale);}
+.tbox p{font-size:12px;line-height:1.62;color:var(--ink);margin-top:6px;letter-spacing:-.01em;}
+ul.bul{list-style:none;margin-top:4px;}
+ul.bul li{position:relative;padding:8px 0 8px 12px;border-bottom:1px solid #f2f1ec;font-size:11.5px;
+  line-height:1.6;color:#3a3a38;letter-spacing:-.01em;}
+ul.bul li:before{content:"";position:absolute;left:0;top:15px;width:4px;height:1px;background:var(--ink);}
+.kwrow{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+.kw.have{color:var(--ink);border-color:#c9c6bd;}
+.kw.miss{color:var(--red);border-color:#eddad7;background:var(--red-soft);}
+.talk{padding:9px 0;border-bottom:1px solid #f4f3ef;font-size:11.5px;line-height:1.6;color:#3a3a38;letter-spacing:-.01em;}
+.talk .no{font-size:9px;letter-spacing:.16em;color:var(--pale);display:block;margin-bottom:2px;}
+.warn{margin-top:14px;padding:9px 11px;border-left:2px solid var(--red);background:var(--red-soft);
+  font-size:10.5px;line-height:1.6;color:#6b2a24;letter-spacing:-.01em;}
+/* 면접 스크립트 */
+.ivintro{margin-top:12px;padding-bottom:6px;border-bottom:1px solid var(--line-soft);
+  font-size:11.5px;line-height:1.66;color:#3a3a38;letter-spacing:-.01em;}
+.ivintro ol{list-style:none;counter-reset:iv;margin:0;padding:0;}
+.ivintro li{position:relative;padding:5px 0 5px 18px;}
+.ivintro li:before{counter-increment:iv;content:counter(iv);position:absolute;left:0;top:6px;
+  font-size:9px;letter-spacing:.08em;color:var(--pale);}
+.ivintro blockquote{border-left:1px solid var(--line);padding-left:9px;margin:8px 0 0;color:var(--muted);}
+.ivwrap{margin-top:2px;}
+.ivitem{border-bottom:1px solid var(--line-soft);}
+.ivitem:last-child{border-bottom:none;}
+.ivitem>summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:8px;padding:11px 0;}
+.ivitem>summary::-webkit-details-marker{display:none;}
+.ivno{flex:0 0 16px;padding-top:2px;font-size:9px;letter-spacing:.14em;color:var(--pale);}
+.ivt{flex:1;min-width:0;font-size:12.5px;font-weight:600;line-height:1.42;color:var(--ink);letter-spacing:-.01em;}
+.ivsub{display:block;margin-top:2px;font-size:10.5px;font-weight:400;color:var(--muted);line-height:1.4;}
+.ivtime{flex:0 0 auto;padding-top:1px;font-size:10px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;}
+.ivitem[open]>summary .ivt{color:var(--navy);}
+.ivbody{padding:2px 0 15px;font-size:11.8px;line-height:1.68;color:#3a3a38;letter-spacing:-.01em;}
+.ivbody h3{margin:15px 0 4px;font-size:10px;font-weight:600;letter-spacing:.14em;color:var(--pale);}
+.ivbody h3:first-child{margin-top:4px;}
+.ivbody p{margin:5px 0;}
+.ivbody ul,.ivbody ol{list-style:none;margin:5px 0;padding:0;}
+.ivbody li{position:relative;padding:4px 0 4px 11px;}
+.ivbody li:before{content:"";position:absolute;left:0;top:11px;width:4px;height:1px;background:var(--pale);}
+.ivbody ol{counter-reset:iv2;}
+.ivbody ol>li{padding-left:17px;}
+.ivbody ol>li:before{counter-increment:iv2;content:counter(iv2);top:5px;width:auto;height:auto;background:none;
+  font-size:9px;letter-spacing:.06em;color:var(--pale);}
+.ivbody b{font-weight:700;color:var(--ink);}
+.ivbody .ivcont{display:block;margin-top:3px;color:var(--muted);}
+.ivbody .ivctx{margin:2px 0 6px;font-size:10.5px;color:var(--muted);letter-spacing:-.01em;}
+.ivbody blockquote{border-left:2px solid var(--line);padding-left:10px;margin:6px 0;color:#2f2f2d;}
+footer{padding:26px 18px 8px;}
+footer p{font-size:10px;color:var(--pale);line-height:1.7;}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);background:var(--ink);color:#fff;
+  font-size:12px;padding:9px 14px;opacity:0;pointer-events:none;transition:.2s;z-index:99;letter-spacing:-.01em;}
+#toast.on{opacity:1;transform:translate(-50%,0);}
+.pane[hidden]{display:none!important;}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+</head>
+<body>
+
+<section id="lock" hidden>
+  <p class="lk-brand">MOTIF</p>
+  <p class="lk-kicker">PRIVATE · CAREER</p>
+  <h1 class="lk-h1">커리어 데스크</h1>
+  <p class="lk-msg">비밀번호를 넣으면 열려요.</p>
+  <form class="lk-form" id="lockForm" autocomplete="off">
+    <input id="pinInput" class="pin" type="password" maxlength="64" inputmode="text"
+           placeholder="비밀번호 입력" aria-label="비밀번호" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <button class="lk-btn" type="submit" id="lockSubmit">열기</button>
+  </form>
+  <p class="lk-err" id="lockErr" role="alert" aria-live="polite"></p>
+  <p class="lk-foot">AES-256-GCM으로 잠근 개인 기록이에요.<br>페이지 자체에는 공고·이력서 내용이 들어 있지 않습니다.</p>
+</section>
+
+<main id="app" hidden>
+  <header class="mk-hero">
+    <div class="mk-hero-top">
+      <p class="mk-kicker" id="kicker">CAREER DESK</p>
+      <button type="button" class="mk-kicker" id="lockNow" style="border:1px solid var(--line);padding:3px 7px;letter-spacing:.1em">잠금</button>
+    </div>
+    <h1>커리어</h1>
+    <p class="mk-meta" id="meta">–</p>
+  </header>
+
+  <nav class="mk-subtabs" id="subtabs" style="grid-template-columns:repeat(3,1fr)" role="tablist">
+    <button type="button" class="mk-subtab on" data-pane="today" role="tab" aria-selected="true">
+      <span>오늘</span><span class="s" id="sToday">루틴</span></button>
+    <button type="button" class="mk-subtab" data-pane="jobs" role="tab" aria-selected="false">
+      <span>공고</span><span class="s" id="sJobs">–</span></button>
+    <button type="button" class="mk-subtab" data-pane="resume" role="tab" aria-selected="false">
+      <span>레쥬메</span><span class="s" id="sResume">맞춤</span></button>
+  </nav>
+
+  <!-- ── 오늘 ─────────────────────────────────────────── -->
+  <section class="pane" id="paneToday" role="tabpanel">
+    <div class="theme">
+      <p class="k" id="weekK">W1 · THIS WEEK</p>
+      <p class="t" id="theme">–</p>
+    </div>
+    <div class="stats">
+      <div><b id="stMatch">–</b><span>매칭 공고</span></div>
+      <div><b id="stStrong">–</b><span>65점 이상</span></div>
+      <div><b id="stApplied">–</b><span>지원 완료</span></div>
+    </div>
+
+    <details class="acc" id="secRoutine" open>
+      <summary class="sec"><span class="n">01</span>오늘의 30분<span class="r" id="rtMeta">30분</span><i class="chev"></i></summary>
+      <div class="acc-body">
+        <div class="routine" id="routine"></div>
+        <div class="rtbar"><div class="track"><i id="rtFill" style="width:0%"></i></div><span id="rtCount">0 / 0</span></div>
+      </div>
+    </details>
+
+    <details class="acc" id="secTop" open>
+      <summary class="sec"><span class="n">02</span>상위 매칭<span class="r" id="topMeta">–</span><i class="chev"></i></summary>
+      <div class="acc-body" id="topList"></div>
+    </details>
+
+    <details class="acc" id="secRubric">
+      <summary class="sec"><span class="n">03</span>채점 기준<span class="r">100점</span><i class="chev"></i></summary>
+      <div class="acc-body" id="rubric"></div>
+    </details>
+
+    <details class="acc" id="secGoal">
+      <summary class="sec"><span class="n">04</span>이번 주 목표<span class="r" id="goalMeta">–</span><i class="chev"></i></summary>
+      <div class="acc-body"><p class="note" id="goalText">–</p></div>
+    </details>
+  </section>
+
+  <!-- ── 공고 ─────────────────────────────────────────── -->
+  <section class="pane" id="paneJobs" role="tabpanel" hidden>
+    <div class="searchwrap">
+      <input class="search" id="q" type="search" placeholder="회사·직무·키워드로 찾기" aria-label="공고 검색">
+    </div>
+    <div class="chips" id="scoreChips"></div>
+    <div class="chips" id="coChips" style="padding-top:7px"></div>
+    <div class="job" id="jobList"></div>
+    <p class="note" id="jobEmpty" hidden style="padding:24px 18px">조건에 맞는 공고가 없어요.</p>
+  </section>
+
+  <!-- ── 레쥬메 ───────────────────────────────────────── -->
+  <section class="pane" id="paneResume" role="tabpanel" hidden>
+    <div class="selwrap" id="resumePick"></div>
+
+    <details class="acc" id="secBase">
+      <summary class="sec"><span class="n">01</span>기본 레쥬메<span class="r">v25 · 2026.11</span><i class="chev"></i></summary>
+      <div class="acc-body">
+        <div class="resume">
+          <p class="rname" id="rName">–</p>
+          <p class="rtag" id="rTag">–</p>
+          <p class="rtag" id="rContact">–</p>
+          <div class="rsum" id="rSum"></div>
+          <p class="jsec">CORE SKILLS</p>
+          <div id="rSkills"></div>
+          <p class="jsec">EXPERIENCE</p>
+          <div id="rExp"></div>
+          <p class="jsec">EDUCATION · CERTIFICATIONS</p>
+          <div id="rEdu"></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc" id="secTailor" open>
+      <summary class="sec"><span class="n">02</span>맞춤 최적화<span class="r" id="tailMeta">공고 선택</span><i class="chev"></i></summary>
+      <div class="acc-body" id="tailBody"></div>
+    </details>
+
+    <details class="acc" id="secInterview">
+      <summary class="sec"><span class="n">03</span>면접 스크립트<span class="r" id="ivMeta">–</span><i class="chev"></i></summary>
+      <div class="acc-body">
+        <div class="ivintro" id="ivIntro"></div>
+        <div class="ivwrap" id="ivList"></div>
+      </div>
+    </details>
+
+    <div class="warn">맞춤 문장은 지원 전에 사실관계를 한 번 더 확인하세요. 실제로 하지 않은 일은 넣지 않습니다.</div>
+  </section>
+
+  <footer><p id="foot">–</p></footer>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var SRC = "data.enc.json";
+  var KEY_STORE = "career_key_v1";
+  var TAB_STORE = "career_subtab_v1";
+  var STATUS_STORE = "career.status.v1";
+  var ROUTINE_STORE = "career.routine.v1";
+  var PANES = ["today", "jobs", "resume"];
+  var D = null, status = {}, routine = {};
+  var state = { pane: "today", q: "", score: "all", co: "all", pick: "" };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function today() {
+    var n = new Date();
+    return n.getFullYear() + "-" + ("0" + (n.getMonth() + 1)).slice(-2) + "-" + ("0" + n.getDate()).slice(-2);
+  }
+  function toast(m) {
+    var t = $("toast"); t.textContent = m; t.classList.add("on");
+    clearTimeout(t._t); t._t = setTimeout(function () { t.classList.remove("on"); }, 1900);
+  }
+  function b64ToBytes(b64) { var b = atob(b64), o = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) o[i] = b.charCodeAt(i); return o; }
+  function deriveKey(pin, doc) {
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(pin), { name: "PBKDF2" }, false, ["deriveKey"])
+      .then(function (base) {
+        return crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64ToBytes(doc.kdf.salt), iterations: doc.kdf.iter, hash: "SHA-256" },
+          base, { name: "AES-GCM", length: 256 }, true, ["decrypt", "encrypt"]);
+      });
+  }
+  function bytesToB64(bytes) { var a = new Uint8Array(bytes), s = ""; for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }
+  function loadDoc() { return fetch(SRC, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function decryptWith(key, doc) {
+    return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(doc.cipher.iv), additionalData: new TextEncoder().encode(doc.cipher.aad) },
+      key, b64ToBytes(doc.ct)).then(function (b) { return JSON.parse(new TextDecoder().decode(b)); });
+  }
+  function readStored() {
+    var raw = store(KEY_STORE);
+    if (!raw) return null;
+    return crypto.subtle.importKey("raw", b64ToBytes(raw), { name: "AES-GCM" }, false, ["decrypt", "encrypt"]).catch(function () { return null; });
+  }
+  function boot(data) {
+    D = data;
+    try { status = JSON.parse(store(STATUS_STORE) || "{}"); } catch (e) { status = {}; }
+    try { routine = JSON.parse(store(ROUTINE_STORE) || "{}") || {}; } catch (e) { routine = {}; }
+    if (!state.pick) state.pick = D.jobs[0].id;
+    $("meta").innerHTML = "서울 · 매칭 <b>" + D.jobs.length + "</b>건 · " + esc(D.meta.week) + " " + esc(D.meta.updated.slice(5).replace("-", "."));
+    $("weekK").textContent = D.meta.week + " · THIS WEEK";
+    $("theme").textContent = D.meta.theme;
+    $("sJobs").textContent = D.jobs.length + "건";
+    var strong = D.jobs.filter(function (j) { return j.score >= 65; }).length;
+    $("stMatch").innerHTML = D.jobs.length;
+    $("stStrong").innerHTML = strong;
+    var applied = D.jobs.filter(function (j) { return status[j.id] === "지원 완료" || status[j.id] === "인터뷰" || status[j.id] === "오퍼"; }).length;
+    $("stApplied").innerHTML = applied;
+    $("topMeta").textContent = "TOP 3";
+    $("goalMeta").textContent = "1건";
+    $("goalText").textContent = D.meta.weeklyGoal;
+    $("foot").innerHTML = "MOTIF · 커리어 데스크 · 채점은 6개 축 합산(직무 30 · 도메인 15 · 연차 20 · 고객 15 · 기술 10 · 언어 10).<br>" +
+      "공고 원문은 각 회사 채용 페이지에서 확인할 수 있어요. " + esc(String(D.meta.updated || "").replace(/-/g, ".")) + " 기준.";
+    renderRoutine(); renderTop(); renderRubric(); renderJobs(); renderResumePick(); renderResume(); renderTailor(); renderInterview();
+    setPane(store(TAB_STORE) || "today", false);
+    $("lock").hidden = true; $("app").hidden = false;
+  }
+
+  /* ── 오늘 ─────────────────────────────────────────── */
+  function renderRoutine() {
+    var key = today();
+    var done = routine[key] || {};
+    var list = D.meta.runtime;
+    $("routine").innerHTML = list.map(function (r, i) {
+      return '<div class="rt' + (done[i] ? " on" : "") + '" data-rt="' + i + '">' +
+        '<span class="box"></span><span class="tt">' + esc(r.t) + '</span><span class="mm">' + r.min + '분</span></div>';
+    }).join("");
+    var n = list.filter(function (r, i) { return done[i]; }).length;
+    $("rtCount").textContent = n + " / " + list.length;
+    $("rtFill").style.width = (n / list.length * 100) + "%";
+    $("rtMeta").textContent = n === list.length ? "완료" : (list.reduce(function (s, r) { return s + (done[list.indexOf(r)] ? 0 : r.min); }, 0)) + "분 남음";
+  }
+  function toggleRoutine(i) {
+    var key = today();
+    routine[key] = routine[key] || {};
+    routine[key][i] = !routine[key][i];
+    store(ROUTINE_STORE, JSON.stringify(routine));
+    renderRoutine();
+  }
+  function renderTop() {
+    var top = D.jobs.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
+    $("topList").innerHTML = top.map(function (j) {
+      return '<button type="button" class="jmini" data-open="' + j.id + '">' +
+        '<span class="jmini-top"><span class="jmini-co">' + esc(j.company) + " · " + esc(j.location) + '</span>' +
+        '<span class="jmini-score' + (j.score < 65 ? " low" : "") + '">' + j.score + '</span></span>' +
+        '<span class="jmini-t">' + esc(j.title) + '</span>' +
+        '<span class="jmini-s">' + esc(j.oneLiner) + '</span></button>';
+    }).join("") + '<p class="note" style="padding-top:8px">누르면 공고 탭에서 요건·갭까지 펼쳐져요.</p>';
+  }
+  function renderRubric() {
+    $("rubric").innerHTML = D.meta.rubric.map(function (r) {
+      return '<div class="kv"><span class="k">' + esc(r.label) + '</span><span class="v">' + r.max + '점</span></div>';
+    }).join("") + '<p class="note" style="padding-top:8px">일부 공고는 Seoul BizOps Desk 기준 점수를 그대로 썼고, 나머지는 같은 축으로 다시 계산했어요.</p>';
+  }
+
+  /* ── 공고 ─────────────────────────────────────────── */
+  function renderChips() {
+    var f = [["all", "전체"], ["65", "65+ 강력 추천"], ["50", "50+ 추천"]];
+    $("scoreChips").innerHTML = f.map(function (x) {
+      var n = x[0] === "all" ? D.jobs.length : D.jobs.filter(function (j) { return j.score >= Number(x[0]); }).length;
+      return '<button class="chip' + (state.score === x[0] ? " on" : "") + '" data-score="' + x[0] + '">' + x[1] + ' <span class="c">' + n + "</span></button>";
+    }).join("");
+    var cos = [];
+    D.jobs.forEach(function (j) { if (cos.indexOf(j.company) < 0) cos.push(j.company); });
+    $("coChips").innerHTML = ['<button class="chip' + (state.co === "all" ? " on" : "") + '" data-co="all">회사 전체</button>']
+      .concat(cos.map(function (c) {
+        return '<button class="chip' + (state.co === c ? " on" : "") + '" data-co="' + esc(c) + '">' + esc(c) + "</button>";
+      })).join("");
+  }
+  function filtered() {
+    var q = state.q.trim().toLowerCase();
+    return D.jobs.filter(function (j) {
+      if (state.score !== "all" && j.score < Number(state.score)) return false;
+      if (state.co !== "all" && j.company !== state.co) return false;
+      if (!q) return true;
+      var hay = (j.company + " " + j.title + " " + j.oneLiner + " " + j.keywords.join(" ") + " " + j.reqs.join(" ")).toLowerCase();
+      return hay.indexOf(q) >= 0;
+    }).sort(function (a, b) { return b.score - a.score; });
+  }
+  var open = {};
+  function renderJobs() {
+    renderChips();
+    var list = filtered();
+    $("jobEmpty").hidden = list.length > 0;
+    $("jobList").innerHTML = list.map(function (j) {
+      var st = status[j.id] || "";
+      var isOpen = !!open[j.id];
+      var body = isOpen ? jobBody(j) : "";
+      return '<article class="jobcard">' +
+        '<div class="jtop" data-job="' + j.id + '">' +
+          '<div class="jscore"><b' + (j.score < 60 ? ' style="color:var(--muted)"' : '') + '>' + j.score + '</b><span>/100</span></div>' +
+          '<div class="jmain"><p class="jco">' + esc(j.company) + ' · ' + esc(j.team) + '</p>' +
+            '<p class="jtitle">' + esc(j.title) + '</p>' +
+            '<p class="jline">' + esc(j.oneLiner) + '</p>' +
+            '<span class="jstatus' + (st ? "" : " none") + '">' + (st || "미지정") + '</span></div>' +
+          '<i class="chev jchev"' + (isOpen ? ' style="transform:rotate(-135deg)"' : '') + '></i>' +
+        '</div>' + body + '</article>';
+    }).join("");
+    if (list.length) $("sJobs").textContent = list.length + "건";
+  }
+  function jobBody(j) {
+    var st = status[j.id] || "";
+    var states = ["관심", "지원 예정", "지원 완료", "인터뷰", "오퍼", "보류"];
+    return '<div class="jbody">' +
+      '<p class="jsec">JD 핵심 요건</p><ul class="req">' + j.reqs.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul>" +
+      '<p class="jsec">내 경험 매칭</p><ul class="req why">' + j.why.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul>" +
+      '<p class="jsec">갭과 보완</p>' + j.gaps.map(function (g) {
+        return '<div class="gap"><p class="g">' + esc(g.gap) + '</p><p class="f">' + esc(g.fix) + "</p></div>";
+      }).join("") +
+      '<p class="jsec">키워드</p><div class="kws">' + j.keywords.map(function (k) { return '<span class="kw">' + esc(k) + "</span>"; }).join("") + "</div>" +
+      '<p class="jsec">지원 상태</p><div class="statusbar">' + states.map(function (s) {
+        return '<button class="sbtn' + (st === s ? " on" : "") + '" data-status="' + esc(s) + '" data-id="' + j.id + '">' + esc(s) + "</button>";
+      }).join("") + "</div>" +
+      '<a class="jgo" href="' + esc(j.url) + '" target="_blank" rel="noopener">공고 원문 열기 ↗</a>' +
+      '<p class="note" style="padding-top:6px">' + esc(j.seen) + "</p></div>";
+  }
+
+  /* ── 레쥬메 ───────────────────────────────────────── */
+  function renderResumePick() {
+    $("resumePick").innerHTML = D.jobs.map(function (j) {
+      return '<button class="chip' + (state.pick === j.id ? " on" : "") + '" data-pick="' + j.id + '">' + esc(j.company) + "</button>";
+    }).join("");
+  }
+  function renderResume() {
+    var r = D.resume;
+    $("rName").textContent = r.name;
+    $("rTag").textContent = r.tagline;
+    $("rContact").textContent = r.contact;
+    $("rSum").innerHTML = r.summary.map(function (s) { return "<p>" + esc(s) + "</p>"; }).join("");
+    $("rSkills").innerHTML = r.skills.map(function (s) {
+      return '<div class="skill"><b>' + esc(s.t) + "</b><p>" + esc(s.d) + "</p></div>";
+    }).join("");
+    $("rExp").innerHTML = r.experience.map(function (e) {
+      return '<div class="exp"><div class="org"><b>' + esc(e.org) + "</b><span>" + esc(e.period) + "</span></div>" +
+        '<p class="where">' + esc(e.where) + "</p></div>" +
+        e.items.map(function (it) {
+          return '<div class="eng"><p class="c">' + esc(it.client) + '</p><p class="p">' + esc(it.period) +
+            (it.role ? " · " + esc(it.role) : "") + "</p><ul>" +
+            it.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul></div>";
+        }).join("");
+    }).join("");
+    $("rEdu").innerHTML = r.education.map(function (e) {
+      return '<div class="skill"><b>' + esc(e.school) + " · " + esc(e.degree) + "</b><p>" + esc(e.period) + "</p></div>";
+    }).join("") + '<div class="skill"><b>' + esc(r.certs.join(" · ")) + "</b><p>" +
+      r.langs.map(function (l) { return l[0] + " " + l[1]; }).join(" · ") + "</p></div>";
+  }
+  function renderTailor() {
+    var j = D.jobs.filter(function (x) { return x.id === state.pick; })[0] || D.jobs[0];
+    var t = D.tailor[j.id];
+    $("tailMeta").textContent = j.company + " 기준";
+    $("tailBody").innerHTML =
+      '<div class="tbox"><p class="k">TAILORED SUMMARY</p><p>' + esc(t.summary) + "</p></div>" +
+      '<p class="jsec">맞춤 불릿 포인트</p><ul class="bul">' + t.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>" +
+      '<p class="jsec">키워드 — 이미 있는 것 / 비어 있는 것</p><div class="kwrow">' +
+        t.keywordsHave.map(function (k) { return '<span class="kw have">' + esc(k) + "</span>"; }).join("") +
+        t.keywordsGap.map(function (k) { return '<span class="kw miss">' + esc(k) + "</span>"; }).join("") + "</div>" +
+      '<p class="jsec">예상 인터뷰 토킹포인트</p>' +
+      t.talk.map(function (x, i) {
+        return '<div class="talk"><span class="no">' + ("0" + (i + 1)) + "</span>" + esc(x) + "</div>";
+      }).join("") +
+      '<p class="note" style="padding-top:8px">선택한 공고: ' + esc(j.company) + " · " + esc(j.title) + " (" + j.score + "점)</p>";
+  }
+
+  /* ── 면접 스크립트 ───────────────────────────────── */
+  function renderInterview() {
+    var iv = D.interview;
+    if (!iv || !iv.items || !iv.items.length) { $("secInterview").hidden = true; return; }
+    $("ivMeta").textContent = iv.items.length + "종";
+    $("ivIntro").innerHTML = iv.intro || "";
+    $("ivList").innerHTML = iv.items.map(function (it) {
+      return '<details class="ivitem"><summary>' +
+        '<span class="ivno">' + esc(it.no) + '</span>' +
+        '<span class="ivt">' + esc(it.title) +
+          (it.sub ? '<span class="ivsub">' + esc(it.sub) + '</span>' : '') +
+        '</span>' +
+        '<span class="ivtime">' + esc(it.time) + '</span></summary>' +
+        '<div class="ivbody">' + it.html + '</div></details>';
+    }).join("");
+  }
+
+  /* ── 탭 ───────────────────────────────────────────── */
+  function setPane(id, save) {
+    if (PANES.indexOf(id) < 0) id = "today";
+    state.pane = id;
+    PANES.forEach(function (k) {
+      $("pane" + k.charAt(0).toUpperCase() + k.slice(1)).hidden = k !== id;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".mk-subtab"), function (b) {
+      var on = b.getAttribute("data-pane") === id;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    if (save !== false) store(TAB_STORE, id);
+    window.scrollTo(0, 0);
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("button, .jtop, .rt");
+    if (!t) return;
+    var rt = t.getAttribute("data-rt");
+    if (rt !== null && rt !== undefined) { toggleRoutine(Number(rt)); return; }
+    var openId = t.getAttribute("data-open");
+    if (openId) { open[openId] = true; setPane("jobs"); renderJobs(); setTimeout(function () {
+      var el = document.querySelector('[data-job="' + openId + '"]'); if (el) el.scrollIntoView({ block: "start" }); }, 60); return; }
+    var job = t.getAttribute("data-job");
+    if (job) { open[job] = !open[job]; renderJobs(); return; }
+    var sc = t.getAttribute("data-score");
+    if (sc) { state.score = sc; renderJobs(); return; }
+    var co = t.getAttribute("data-co");
+    if (co) { state.co = co; renderJobs(); return; }
+    var st = t.getAttribute("data-status");
+    if (st) {
+      var id = t.getAttribute("data-id");
+      if (status[id] === st) delete status[id]; else status[id] = st;
+      store(STATUS_STORE, JSON.stringify(status)); renderJobs();
+      var applied = D.jobs.filter(function (j) { return ["지원 완료", "인터뷰", "오퍼"].indexOf(status[j.id]) >= 0; }).length;
+      $("stApplied").textContent = applied;
+      toast(status[id] ? "‘" + status[id] + "’(으)로 표시했어요" : "표시를 지웠어요");
+      return;
+    }
+    var pick = t.getAttribute("data-pick");
+    if (pick) { state.pick = pick; renderResumePick(); renderTailor(); document.getElementById("secTailor").open = true; return; }
+    var pane = t.getAttribute("data-pane");
+    if (pane) { setPane(pane); return; }
+  });
+  $("q").addEventListener("input", function () { state.q = this.value; renderJobs(); });
+  $("lockNow").addEventListener("click", function () {
+    try { localStorage.removeItem(KEY_STORE); } catch (e) {}
+    location.reload();
+  });
+
+  /* ── 잠금 해제 ─────────────────────────────────────── */
+  var busy = false;
+  function showLock(msg) { $("app").hidden = true; $("lock").hidden = false; $("lockErr").textContent = msg || ""; }
+  function unlockWithKey(key) {
+    return loadDoc().then(function (doc) { return decryptWith(key, doc).then(boot); });
+  }
+  function start() {
+    var p = readStored();
+    if (!p) { showLock(""); return; }
+    p.then(function (key) {
+      if (!key) { showLock(""); return; }
+      unlockWithKey(key).catch(function () { showLock("비밀번호를 한 번 더 입력해 주세요."); });
+    });
+  }
+  $("lockForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var pin = ($("pinInput").value || "").trim();
+    if (!pin) { $("lockErr").textContent = "비밀번호를 입력해 주세요."; return; }
+    busy = true; $("lockSubmit").disabled = true; $("lockErr").textContent = "확인하고 있어요";
+    loadDoc().then(function (doc) {
+      return deriveKey(pin, doc).then(function (key) {
+        return decryptWith(key, doc).then(function (data) {
+          return crypto.subtle.exportKey("raw", key).then(function (raw) { store(KEY_STORE, bytesToB64(raw)); }).catch(function () {})
+            .then(function () {
+              $("lock").hidden = true; $("app").hidden = false; busy = false; $("lockSubmit").disabled = false;
+              boot(data);
+            });
+        });
+      });
+    }).catch(function () {
+      busy = false; $("lockSubmit").disabled = false;
+      $("lockErr").textContent = "비밀번호가 맞지 않아요. 다시 입력해 주세요.";
+    });
+  });
+  start();
+})();
+</script>
+</body>
+</html>
