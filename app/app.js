@@ -282,9 +282,10 @@
   }
 
   /* ── 모듈이 잠겨 있으면 그 자리에서 고친다 ─────────────── */
-  var healing = {}, healCount = {}, healTotal = {}, watched = {};
+  var healing = {}, healCount = {}, healTotal = {}, reloads = {}, watched = {};
   var MAX_HEAL = 4;    /* 프레임을 새로 불러온 뒤 다시 시도할 수 있는 횟수 */
   var MAX_TOTAL = 10;  /* 앱을 여는 동안 통틀어 시도 횟수 (새로고침 반복 방지) */
+  var MAX_RELOAD = 2;  /* 키는 멀쩡한데 모듈만 잠겨 있을 때 새로고침할 횟수 */
   function moduleItem(id, f) {
     if (id === "diet") return Promise.resolve({ key: KS.diet, url: "../diet/data.enc.json" });
     if (id === "english") return Promise.resolve({ key: KS.english, url: "../english/data.enc.json" });
@@ -359,7 +360,9 @@
           : Promise.resolve(false);
         return checkStored.then(function (okNow) {
           if (okNow) {
-            if (tries > 0) reload(); else done();
+            /* 키는 지금 문서에 통한다 — 모듈이 키보다 먼저 떠서 잠긴 경우만 새로고침한다 */
+            var rl = reloads[id] || 0;
+            if (tries > 0 && rl < MAX_RELOAD) { reloads[id] = rl + 1; reload(); } else done();
             return null;
           }
           return deriveKey(pin, doc).then(function (k) {
@@ -443,6 +446,8 @@
       /* 이미 보고 있는 탭을 한 번 더 누르면 그 탭 맨 위로 */
       var pane = stage.querySelector(".pane.on iframe");
       try { pane.contentWindow.scrollTo({ top: 0, behavior: "smooth" }); } catch (er) {}
+      var box = stage.querySelector(".pane.on");
+      if (box) scheduleHeal(box);
       return;
     }
     activate(id);
@@ -484,7 +489,7 @@
       }
       writeSession(pin);
       store.set(KS.verify, todayStr());
-      healCount = {}; healTotal = {};
+      healCount = {}; healTotal = {}; reloads = {};
       busy = false;
       lockSubmit.disabled = false;
       openApp();
@@ -624,6 +629,7 @@
   document.addEventListener("visibilitychange", function () {
     if (document.hidden || appEl.hidden) return;
     healTotal = {};   /* 앱으로 돌아올 때마다 다시 시도할 여유를 준다 */
+    reloads = {};
     healPanes();
   });
   window.addEventListener("pageshow", function () {

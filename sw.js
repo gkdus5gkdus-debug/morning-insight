@@ -21,7 +21,15 @@ var SHELL = [
 self.addEventListener("install", function (e) {
   e.waitUntil(
     caches.open(SHELL_CACHE)
-      .then(function (c) { return c.addAll(SHELL); })
+      .then(function (c) {
+        /* addAll은 브라우저 HTTP 캐시(최대 10분)를 그대로 쓸 수 있어 새 app.js가 묻힌다.
+           셸은 매번 서버에서 새로 받아 둔다. */
+        return Promise.all(SHELL.map(function (u) {
+          return fetch(new Request(u, { cache: "reload" })).then(function (res) {
+            if (res && res.ok) return c.put(u, res);
+          }).catch(function () {});
+        }));
+      })
       .catch(function () {})
       .then(function () { return self.skipWaiting(); })
   );
@@ -76,9 +84,10 @@ self.addEventListener("fetch", function (e) {
     return;
   }
 
-  /* 그 밖의 정적 자원: 캐시 먼저, 뒤에서 갱신 */
+  /* 그 밖의 정적 자원: 캐시 먼저, 뒤에서 갱신
+     (?v=… 가 붙은 요청도 셸에 받아 둔 최신 파일로 응답한다) */
   e.respondWith(
-    caches.match(req).then(function (hit) {
+    caches.match(req, { ignoreSearch: true }).then(function (hit) {
       var net = fetch(req).then(function (res) {
         if (res && res.ok && res.type === "basic") {
           var copy = res.clone();
