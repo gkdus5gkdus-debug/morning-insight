@@ -4,7 +4,7 @@
    · HTML은 네트워크 우선(매일 갱신되는 페이지), CSS/JS/이미지는 캐시 우선 + 백그라운드 갱신. */
 "use strict";
 
-var VER = "hy-14";
+var VER = "hy-15";
 var SHELL_CACHE = "hy-shell-" + VER;
 var STATIC_CACHE = "hy-static-" + VER;
 var SCOPE = "/morning-insight/";
@@ -80,6 +80,22 @@ self.addEventListener("fetch", function (e) {
         return caches.match(req).then(function (hit) {
           return hit || caches.match(SCOPE + "app/");
         });
+      })
+    );
+    return;
+  }
+
+  /* 스크립트는 항상 새로 받는다 — 예전 캐시(app.js)가 남아 옛 화면이 뜨는 일 방지 */
+  if (/\/assets\/js\//.test(url.pathname)) {
+    e.respondWith(
+      fetch(req, { cache: "no-cache" }).then(function (res) {
+        if (res && res.ok && res.type === "basic") {
+          var copy = res.clone();
+          caches.open(STATIC_CACHE).then(function (c) { c.put(req, copy); });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match(req, { ignoreSearch: true });
       })
     );
     return;
