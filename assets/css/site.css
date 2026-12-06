@@ -28,6 +28,12 @@ a{color:inherit;text-decoration:none;}
 button,input,select{font-family:inherit;color:inherit;}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
 
+/* ── 인사이트가 불러오면 오는 .load-err ─────────────────── */
+.load-err{
+  margin:56px auto;max-width:430px;text-align:center;
+  font-size:13.5px;color:var(--muted);line-height:1.7;
+}
+
 /* ── 잠금 화면 ─────────────────────────────────────────── */
 .lock{
   min-height:100vh;display:flex;flex-direction:column;

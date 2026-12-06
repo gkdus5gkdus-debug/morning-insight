@@ -1,64 +1,26 @@
 /* ══════════════════════════════════════════════════════════
-   MORNING INSIGHT · 2026-12-01
-   PIN 잠금(PBKDF2 310,000회 + AES-256-GCM) → 복호화 → 렌더링
+   MORNING INSIGHT · 2026-12-07
+   평문 발행(data/YYYY-MM-DD.json) → 바로 렌더링
+   2026-12-07부터 인사이트 페이지는 비밀번호 잠금 없이 열린다.
+   (MOTIF의 예산·다이어트·영어·커리어 탭 암호화와는 무관)
    ══════════════════════════════════════════════════════════ */
 (function () {
   "use strict";
 
-  var DEFAULT_DATE = "2026-12-02";
-  var SRC = "data/" + DEFAULT_DATE + ".enc.json";
-  var STORE_KEY = "mi_key_" + DEFAULT_DATE;
-  var DATES = [{ d: DEFAULT_DATE, label: "12.2 (수)", long: "2026년 12월 2일 수요일" }];
+  var DEFAULT_DATE = "2026-12-07";
+  var SRC = "data/" + DEFAULT_DATE + ".json";
+  var DATES = [{ d: DEFAULT_DATE, label: "12.7 (월)", long: "2026년 12월 7일 월요일" }];
   var CUR = DEFAULT_DATE;
-  var encDoc = null;      // 암호문 문서
-  var DATA = null;        // 복호화된 페이로드
-  var sessionKey = null;  // CryptoKey (메모리)
+  var DATA = null;        // 발행 페이로드
 
   /* ── 유틸 ───────────────────────────────────────────── */
   function $(id) { return document.getElementById(id); }
 
-  function b64ToBytes(b64) {
-    var bin = atob(b64), out = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-    return out;
-  }
-  function bytesToB64(bytes) {
-    var bin = "", arr = new Uint8Array(bytes);
-    for (var i = 0; i < arr.length; i++) bin += String.fromCharCode(arr[i]);
-    return btoa(bin);
-  }
-  var store = {
-    get: function () { try { return localStorage.getItem(STORE_KEY); } catch (e) { return null; } },
-    set: function (v) { try { localStorage.setItem(STORE_KEY, v); } catch (e) {} },
-    clear: function () { try { localStorage.removeItem(STORE_KEY); } catch (e) {} }
-  };
-
-  /* ── 암호 ───────────────────────────────────────────── */
-  function deriveKey(pin, salt, iter) {
-    var enc = new TextEncoder();
-    return crypto.subtle.importKey("raw", enc.encode(pin), { name: "PBKDF2" }, false, ["deriveKey"])
-      .then(function (base) {
-        return crypto.subtle.deriveKey(
-          { name: "PBKDF2", salt: salt, iterations: iter, hash: "SHA-256" },
-          base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]
-        );
-      });
-  }
-  function decryptWith(key, doc) {
-    return crypto.subtle.decrypt(
-      { name: "AES-GCM", iv: b64ToBytes(doc.cipher.iv),
-        additionalData: new TextEncoder().encode(doc.cipher.aad || "") },
-      key, b64ToBytes(doc.ct)
-    ).then(function (buf) {
-      return JSON.parse(new TextDecoder().decode(buf));
-    });
-  }
   function loadDoc() {
-    if (encDoc) return Promise.resolve(encDoc);
     return fetch(SRC, { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
-    }).then(function (doc) { encDoc = doc; return doc; });
+    });
   }
 
   /* ── 발행일 목록 ──────────────────────────────────── */
@@ -100,77 +62,12 @@
     });
   }
 
-  /* ── 잠금 화면 ──────────────────────────────────────── */
-  var lockEl = $("lock"), appEl = $("app");
-  var pinInput = $("pinInput"), pinErr = $("lockErr"), lockForm = $("lockForm");
+  /* ── 화면 전환 ──────────────────────────────────────── */
+  var appEl = $("app");
 
-  function showLock(msg) {
-    appEl.hidden = true;
-    lockEl.hidden = false;
-    lockEl.style.display = "";
-    pinInput.value = "";
-    pinErr.textContent = msg || "";
-    setTimeout(function () { pinInput.focus(); }, 60);
-  }
   function showApp() {
-    lockEl.style.display = "none";
-    lockEl.hidden = true;
     appEl.hidden = false;
   }
-
-  function unlock(pin, remember) {
-    return loadDoc().then(function (doc) {
-      return deriveKey(pin, b64ToBytes(doc.kdf.salt), doc.kdf.iter).then(function (key) {
-        return decryptWith(key, doc).then(function (data) {
-          sessionKey = key;
-          if (remember) {
-            crypto.subtle.exportKey("raw", key).then(function (raw) {
-              store.set(bytesToB64(raw));
-            }).catch(function () {});
-          } else { store.clear(); }
-          return data;
-        });
-      });
-    });
-  }
-
-  var busy = false;
-  lockForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (busy) return;
-    var pin = (pinInput.value || "").trim();
-    if (!pin) {
-      pinErr.textContent = "비밀번호를 입력해 주세요.";
-      return;
-    }
-    busy = true;
-    $("lockSubmit").disabled = true;
-    pinErr.textContent = "확인하고 있어요…";
-    unlock(pin, $("rememberChk").checked).then(function (data) {
-      start(data);
-    }).catch(function (err) {
-      busy = false;
-      $("lockSubmit").disabled = false;
-      pinErr.textContent = "비밀번호가 맞지 않아요. 다시 입력해 주세요.";
-      pinInput.value = "";
-      pinInput.focus();
-      lockEl.querySelector(".lock-card").classList.remove("shake");
-      void lockEl.offsetWidth;
-      lockEl.querySelector(".lock-card").classList.add("shake");
-    });
-  });
-
-  pinInput.addEventListener("input", function () {
-    if (!busy) pinErr.textContent = "";
-  });
-
-  $("lockNow").addEventListener("click", function () {
-    store.clear();
-    sessionKey = null;
-    DATA = null;
-    showLock("잠갔어요. 비밀번호를 다시 입력해 주세요.");
-    if (location.hash) location.hash = "";
-  });
 
   /* ── 라우팅 ─────────────────────────────────────────── */
   var NAV = ["home", "news", "podcast", "english"];
@@ -691,31 +588,18 @@
   function boot() {
     loadDates().then(function () {
       CUR = pickDate();
-      SRC = "data/" + CUR + ".enc.json";
-      STORE_KEY = "mi_key_" + CUR;
-      encDoc = null;
+      SRC = "data/" + CUR + ".json";
       buildSelect();
       applyDateMeta();
-      var saved = store.get();
-      if (!saved) { showLock(""); return; }
-      loadDoc().then(function (doc) {
-        return crypto.subtle.importKey("raw", b64ToBytes(saved), { name: "AES-GCM" }, true, ["decrypt"])
-          .then(function (key) {
-            sessionKey = key;
-            return decryptWith(key, doc).then(function (data) { start(data); });
-          });
+      loadDoc().then(function (data) {
+        start(data);
       }).catch(function () {
-        store.clear();
-        showLock("기억해 둔 잠금이 만료됐어요. 비밀번호를 다시 입력해 주세요.");
+        appEl.hidden = false;
+        $("view").innerHTML = '<p class="load-err">오늘의 브리핑을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p>';
       });
     });
   }
 
-  if (!("crypto" in window) || !crypto.subtle) {
-    showLock("이 브라우저에서는 암호화를 쓸 수 없어요. 최신 브라우저로 열어 주세요.");
-    $("lockSubmit").disabled = true;
-    return;
-  }
   boot();
 })();
 

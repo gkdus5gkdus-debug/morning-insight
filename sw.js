@@ -1,10 +1,10 @@
 /* MOTIF — Service Worker
    · 앱 셸은 미리 캐시해서 홈 화면 앱이 오프라인에서도 뜨게 한다.
-   · 암호문(.enc.json)과 발행일 목록은 절대 캐시하지 않는다(옛 데이터 방지).
+   · 암호문(.enc.json)·발행 데이터(data/*.json)·발행일 목록은 절대 캐시하지 않는다(옛 데이터 방지).
    · HTML은 네트워크 우선(매일 갱신되는 페이지), CSS/JS/이미지는 캐시 우선 + 백그라운드 갱신. */
 "use strict";
 
-var VER = "hy-12";
+var VER = "hy-13";
 var SHELL_CACHE = "hy-shell-" + VER;
 var STATIC_CACHE = "hy-static-" + VER;
 var SCOPE = "/morning-insight/";
@@ -46,7 +46,8 @@ self.addEventListener("activate", function (e) {
 });
 
 function isPrivateData(url) {
-  return /\.enc\.json$/.test(url.pathname) || /\/dates\.json$/.test(url.pathname);
+  return /\.enc\.json$/.test(url.pathname) || /\/data\/[^/]+\.json$/.test(url.pathname) ||
+    /\/dates\.json$/.test(url.pathname);
 }
 function isBigMedia(url) {
   return /\/audio\//.test(url.pathname) || /\.(mp3|m4a|wav|ogg)$/i.test(url.pathname);

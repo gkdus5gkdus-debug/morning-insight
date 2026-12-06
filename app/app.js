@@ -117,25 +117,15 @@
   }
 
   /* ── 열쇠 계획 ──────────────────────────────────────────── */
-  function existingMiKeys() {
-    return store.keys().filter(function (k) { return k && k.indexOf(MI_PREFIX) === 0; })
-      .map(function (k) { return { key: k, url: null }; });
-  }
+  /* 인사이트는 2026-12-07부터 평문(data/*.json)으로 공개되어 열쇠가 필요 없다.
+     열쇠를 확인·보관하는 대상은 암호화된 네 탭뿐이다. */
   function plan() {
-    return getJSON("../data/dates.json").then(function (j) {
-      var ds = (j && j.dates) ? j.dates.map(function (x) { return x.d; }) : [];
-      if (!ds.length) return existingMiKeys();
-      return ds.map(function (d) {
-        return { key: MI_PREFIX + d, url: "../data/" + d + ".enc.json" };
-      });
-    }).catch(function () { return existingMiKeys(); }).then(function (mi) {
-      return mi.concat([
-        { key: KS.diet, url: "../diet/data.enc.json" },
-        { key: KS.english, url: "../english/data.enc.json" },
-        { key: KS.budget, url: "../budget/data.enc.json" },
-        { key: KS.career, url: "../career/data.enc.json" }
-      ]);
-    });
+    return Promise.resolve([
+      { key: KS.diet, url: "../diet/data.enc.json" },
+      { key: KS.english, url: "../english/data.enc.json" },
+      { key: KS.budget, url: "../budget/data.enc.json" },
+      { key: KS.career, url: "../career/data.enc.json" }
+    ]);
   }
 
   function fetchDoc(it) {
@@ -287,19 +277,12 @@
   var MAX_TOTAL = 10;  /* 앱을 여는 동안 통틀어 시도 횟수 (새로고침 반복 방지) */
   var MAX_RELOAD = 2;  /* 키는 멀쩡한데 모듈만 잠겨 있을 때 새로고침할 횟수 */
   function moduleItem(id, f) {
+    if (id === "insight") return Promise.resolve(null);   /* 평문 공개 — 열쇠 없음 */
     if (id === "diet") return Promise.resolve({ key: KS.diet, url: "../diet/data.enc.json" });
     if (id === "english") return Promise.resolve({ key: KS.english, url: "../english/data.enc.json" });
     if (id === "budget") return Promise.resolve({ key: KS.budget, url: "../budget/data.enc.json" });
     if (id === "career") return Promise.resolve({ key: KS.career, url: "../career/data.enc.json" });
-    var d = "";
-    try { d = (new URL(f.contentWindow.location.href)).searchParams.get("d") || ""; } catch (e) {}
-    if (d) return Promise.resolve({ key: MI_PREFIX + d, url: "../data/" + d + ".enc.json" });
-    return getJSON("../data/dates.json").then(function (j) {
-      var ds = ((j && j.dates) || []).map(function (x) { return x.d; }).sort();
-      if (!ds.length) return null;
-      var last = ds[ds.length - 1];
-      return { key: MI_PREFIX + last, url: "../data/" + last + ".enc.json" };
-    }).catch(function () { return null; });
+    return Promise.resolve(null);
   }
   function frameLocked(f) {
     var d = null;
