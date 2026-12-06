@@ -10,7 +10,7 @@
 | --- | --- |
 | `index.html` | 잠금 화면(숫자 키패드) · 상단 바 · 탭 바 · 설치 안내 |
 | `app.css` | 앱 셸 스타일 (종이 흰 바탕 · 검정 괘선 · 세리프 제호) |
-| `app.js` | PIN 한 번 풀기, 키 자동 복구, 탭 전환, 설치 배너, 서비스 워커 등록 |
+| `app-20261207.js` | PIN 한 번 풀기, 키 자동 복구, 탭 전환, 설치 배너, 서비스 워커 등록 |
 | `manifest.webmanifest` | `name: MOTIF`, `start_url: /morning-insight/app/`, `scope: /morning-insight/` |
 | `icons/` | `build/make_app_icons.py`로 생성 (192 · 512 · maskable · apple-touch) |
 | `_preview.html` | 개발용. `?u=/morning-insight/app/&w=375&h=812&dbg=1` 로 375 폭 미리보기 |

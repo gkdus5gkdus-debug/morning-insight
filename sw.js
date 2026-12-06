@@ -11,7 +11,7 @@ var SCOPE = "/morning-insight/";
 var SHELL = [
   SCOPE + "app/",
   SCOPE + "app/app.css",
-  SCOPE + "app/app.js",
+  SCOPE + "app/app-20261207.js",
   SCOPE + "app/manifest.webmanifest",
   SCOPE + "app/icons/icon-192.png",
   SCOPE + "app/icons/icon-512.png",
