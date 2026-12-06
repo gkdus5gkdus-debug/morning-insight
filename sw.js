@@ -4,7 +4,7 @@
    · HTML은 네트워크 우선(매일 갱신되는 페이지), CSS/JS/이미지는 캐시 우선 + 백그라운드 갱신. */
 "use strict";
 
-var VER = "hy-13";
+var VER = "hy-14";
 var SHELL_CACHE = "hy-shell-" + VER;
 var STATIC_CACHE = "hy-static-" + VER;
 var SCOPE = "/morning-insight/";

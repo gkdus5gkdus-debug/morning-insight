@@ -104,6 +104,10 @@
   /* ── 공통 조각 ──────────────────────────────────────── */
   function art(id) {
     for (var i = 0; i < DATA.articles.length; i++) if (DATA.articles[i].id === id) return DATA.articles[i];
+    /* 발행 페이로드의 기사 id 가 01~05 인 날과 a1~a5 인 날이 섞여 있다.
+       홈 레이아웃은 a1~a5 로 자리를 잡으므로, 없으면 순서로 찾아 준다. */
+    var m = /^a([1-9])$/.exec(id || "");
+    if (m) return DATA.articles[+m[1] - 1] || null;
     return null;
   }
   function tickerHTML() {
@@ -118,6 +122,7 @@
   }
 
   function storyHTML(a, kind) {
+    if (!a) return "";
     var thumb = kind === "lead" || kind === "sm"
       ? '<figure><img src="' + a.chart.src + '" alt="' + a.chart.alt + '" loading="lazy"></figure>' : "";
     return '<a class="story ' + kind + '" href="#/article/' + a.id + '">' + thumb +
