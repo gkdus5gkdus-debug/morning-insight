@@ -152,21 +152,37 @@
   }
 
   /* 저장된 키가 지금 문서에 그대로 통하는지 확인하고, 안 되면 조용히 다시 만든다.
-     (매일 아침 다시 빌드되면 salt가 바뀌어 예전 키가 무효가 된다) */
+     (같은 날 다시 빌드해도 salt가 바뀌어 예전 키가 무효가 된다)
+     → 다시 만든 키 목록을 돌려준다. 화면은 그 키를 쓰는 탭이 잠겨 있으면 새로 불러온다.
+     휴대폰에서 PBKDF2가 한꺼번에 돌지 않도록 문서를 하나씩 차례로 확인한다. */
   function verifyAll(pin) {
+    var updated = [];
+    function checkOne(it) {
+      var stored = store.get(it.key);
+      return fetchDoc(it).then(function (doc) {
+        if (!doc) return false;
+        if (!stored) return rederive(it, doc, pin).then(function (ok) { return !!ok; });
+        return importRaw(stored)
+          .then(function (k) { return tryDecrypt(k, doc); })
+          .catch(function () { return false; })
+          .then(function (ok) {
+            if (ok) return false;
+            return rederive(it, doc, pin).then(function (ok2) { return !!ok2; });
+          });
+      }).catch(function () { return false; });
+    }
     return plan().then(function (items) {
-      return Promise.all(items.filter(function (it) { return it.url; }).map(function (it) {
-        var stored = store.get(it.key);
-        return fetchDoc(it).then(function (doc) {
-          if (!doc) return null;
-          if (!stored) return rederive(it, doc, pin);
-          return importRaw(stored).then(function (k) {
-            return tryDecrypt(k, doc).then(function (ok) {
-              return ok ? null : rederive(it, doc, pin);
-            });
-          }).catch(function () { return rederive(it, doc, pin); });
-        }).catch(function () { return null; });
-      }));
+      var list = items.filter(function (it) { return it.url; });
+      var i = 0;
+      function step() {
+        if (i >= list.length) return null;
+        var it = list[i++];
+        return checkOne(it).then(function (changed) {
+          if (changed) updated.push(it.key);
+          return step();
+        });
+      }
+      return step().then(function () { return updated; });
     });
   }
   function storeKey(it, key) {
@@ -253,11 +269,22 @@
     var f = pane.querySelector("iframe");
     if (!f.getAttribute("src")) f.src = f.getAttribute("data-src");
     else tweakFrame(f);
-    setTimeout(function () { healIfLocked(pane); }, 1100);
-    setTimeout(function () { healIfLocked(pane); }, 2600);
+    scheduleHeal(pane);
   }
+  /* 잠금 화면이 뜨는지 다시 확인할 시각들.
+     모바일에서 네트워크가 느리면 1.1초·2.6초 두 번만 보던 예전 방식은
+     늦게 뜬 잠금 화면을 그대로 놓쳤다. */
+  var HEAL_AT = [900, 1100, 2600, 5000, 9000, 15000];
+  function scheduleHeal(pane) {
+    HEAL_AT.forEach(function (ms) {
+      setTimeout(function () { try { healIfLocked(pane); } catch (e) {} }, ms);
+    });
+  }
+
   /* ── 모듈이 잠겨 있으면 그 자리에서 고친다 ─────────────── */
-  var healing = {}, healCount = {};
+  var healing = {}, healCount = {}, healTotal = {}, watched = {};
+  var MAX_HEAL = 4;    /* 프레임을 새로 불러온 뒤 다시 시도할 수 있는 횟수 */
+  var MAX_TOTAL = 10;  /* 앱을 여는 동안 통틀어 시도 횟수 (새로고침 반복 방지) */
   function moduleItem(id, f) {
     if (id === "diet") return Promise.resolve({ key: KS.diet, url: "../diet/data.enc.json" });
     if (id === "english") return Promise.resolve({ key: KS.english, url: "../english/data.enc.json" });
@@ -273,36 +300,128 @@
       return { key: MI_PREFIX + last, url: "../data/" + last + ".enc.json" };
     }).catch(function () { return null; });
   }
-  function healIfLocked(pane) {
+  function frameLocked(f) {
+    var d = null;
+    try { d = f.contentDocument; } catch (e) { return false; }
+    if (!d) return false;
+    var lock = d.getElementById("lock");
+    if (!lock) return false;
+    return !lock.hidden && lock.style.display !== "none";
+  }
+
+  /* 잠금 화면이 보이는 프레임을 살린다.
+     · 저장된 키가 지금 문서에 그대로 통하면(복호화 성공) 모듈이 아직 여는 중이니 건드리지 않고,
+       그래도 두 번째 확인에서도 잠겨 있으면 프레임만 새로 불러온다.
+     · 키가 낡았으면 기억해 둔 PIN으로 다시 만들어 넣고 프레임을 새로 불러온다. */
+  function healIfLocked(pane, opts) {
+    opts = opts || {};
     var id = pane.getAttribute("data-id");
     var f = pane.querySelector("iframe");
-    var d = null;
-    try { d = f.contentDocument; } catch (e) { return; }
-    if (!d) return;
-    var lock = d.getElementById("lock");
-    if (!lock || lock.hidden || lock.style.display === "none") return;
+    if (!f || !f.getAttribute("src")) return;
+    if (!frameLocked(f)) return;
     if (healing[id]) return;
-    if ((healCount[id] || 0) >= 2) return;
+    var tries = healCount[id] || 0;
+    var total = healTotal[id] || 0;
+    if (total >= MAX_TOTAL) return;
+    if (!opts.force && tries >= MAX_HEAL) return;
     var sess = readSession();
     var pin = sess ? deobf(sess.pin) : "";
     if (!pin) return;
     healing[id] = true;
-    healCount[id] = (healCount[id] || 0) + 1;
+    healCount[id] = tries + 1;
+    healTotal[id] = total + 1;
+    var done = function () { healing[id] = false; };
+    var reload = function () {
+      try { f.contentWindow.location.reload(); } catch (e) {}
+      setTimeout(done, 1600);
+    };
+    var keepKey = function (it, k) {
+      /* 모듈이 자기 실패 처리로 방금 넣은 키를 지우는 경우가 있어 한 번 더 채워 둔다.
+         그 사이 사용자가 잠갔으면(세션 없음) 건드리지 않는다. */
+      setTimeout(function () {
+        var s = readSession();
+        if (!s || deobf(s.pin) !== pin) return;
+        if (!store.get(it.key)) storeKey(it, k).catch(function () {});
+      }, 500);
+      setTimeout(function () {
+        var s = readSession();
+        if (!s || deobf(s.pin) !== pin) return;
+        if (!store.get(it.key)) storeKey(it, k).catch(function () {});
+      }, 1600);
+    };
     moduleItem(id, f).then(function (it) {
-      if (!it || !it.url) { healing[id] = false; return; }
+      if (!it || !it.url) { done(); return; }
       return fetchDoc(it).then(function (doc) {
-        if (!doc) { healing[id] = false; return; }
-        return deriveKey(pin, doc).then(function (k) {
-          return tryDecrypt(k, doc).then(function (ok) {
-            if (!ok) { healing[id] = false; return; }
-            return storeKey(it, k).then(function () {
-              try { f.contentWindow.location.reload(); } catch (e) {}
-              setTimeout(function () { healing[id] = false; }, 1800);
+        if (!doc) { done(); return; }
+        var stored = store.get(it.key);
+        var checkStored = stored
+          ? importRaw(stored).then(function (k) { return tryDecrypt(k, doc); }).catch(function () { return false; })
+          : Promise.resolve(false);
+        return checkStored.then(function (okNow) {
+          if (okNow) {
+            if (tries > 0) reload(); else done();
+            return null;
+          }
+          return deriveKey(pin, doc).then(function (k) {
+            return tryDecrypt(k, doc).then(function (ok) {
+              if (!ok) { done(); return; }
+              return storeKey(it, k).then(function () {
+                keepKey(it, k);
+                reload();
+              });
             });
           });
         });
       });
-    }).catch(function () { healing[id] = false; });
+    }).catch(function () { done(); });
+  }
+
+  /* 모듈 문서의 잠금·본문 표시가 바뀔 때도 바로 확인한다 */
+  function watchFrame(pane) {
+    if (!pane) return;
+    var id = pane.getAttribute("data-id");
+    var f = pane.querySelector("iframe");
+    if (!f) return;
+    var d = null;
+    try { d = f.contentDocument; } catch (e) { return; }
+    if (!d || !d.documentElement || watched[id] === d) return;
+    watched[id] = d;
+    var targets = [];
+    ["lock", "app"].forEach(function (k) {
+      var el = d.getElementById(k);
+      if (el) targets.push(el);
+    });
+    if (!targets.length) return;
+    try {
+      var mo = new MutationObserver(function () {
+        if (frameLocked(f)) healIfLocked(pane);
+      });
+      targets.forEach(function (t) {
+        mo.observe(t, { attributes: true, attributeFilter: ["hidden", "style", "class"] });
+      });
+    } catch (e) {}
+  }
+
+  /* 앱으로 돌아왔을 때 (모바일은 백그라운드에서 타이머가 밀린다) */
+  function healPanes() {
+    Array.prototype.forEach.call(stage.querySelectorAll(".pane"), function (p) {
+      try { healIfLocked(p); } catch (e) {}
+    });
+  }
+  /* 배경 검증에서 다시 만든 키가 있으면, 그 키를 쓰는 탭이 잠겨 있을 때 새로 불러온다 */
+  function refreshUpdated(keys) {
+    if (!keys || !keys.length) return;
+    Array.prototype.forEach.call(stage.querySelectorAll(".pane"), function (p) {
+      var f = p.querySelector("iframe");
+      if (!f || !f.getAttribute("src")) return;
+      var id = p.getAttribute("data-id");
+      moduleItem(id, f).then(function (it) {
+        if (!it || keys.indexOf(it.key) < 0) return;
+        if (!frameLocked(f)) return;
+        healCount[id] = 0;
+        try { f.contentWindow.location.reload(); } catch (e) {}
+      }).catch(function () {});
+    });
   }
 
   /* 모듈 페이지의 자체 잠금 버튼은 앱 안에서 숨긴다(앱 상단 🔒 하나로 통일) */
@@ -365,7 +484,7 @@
       }
       writeSession(pin);
       store.set(KS.verify, todayStr());
-      healCount = {};
+      healCount = {}; healTotal = {};
       busy = false;
       lockSubmit.disabled = false;
       openApp();
@@ -462,7 +581,9 @@
       return;
     }
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("../sw.js", { scope: "/morning-insight/" }).catch(function () {});
+      navigator.serviceWorker.register("../sw.js", { scope: "/morning-insight/" })
+        .then(function (reg) { try { reg.update(); } catch (e) {} })
+        .catch(function () {});
     }
     var sess = readSession();
     if (!sess || !deobf(sess.pin)) { showLock(""); return; }
@@ -472,15 +593,17 @@
       if (res && res.badPin) {
         clearKeys();
         showLock("비밀번호를 다시 한 번 입력해 주세요.");
-        return "stop";
+        return;
       }
-      if (store.get(KS.verify) === todayStr()) return null;
-      /* 하루에 한 번은 저장된 키가 지금 문서에 그대로 통하는지 확인한다 */
-      return verifyAll(pin).then(function () { store.set(KS.verify, todayStr()); });
-    }).then(function (r) {
-      if (r === "stop") return;
+      /* 화면은 먼저 연다. 키 확인은 뒤에서 조용히 한다.
+         같은 날 다시 빌드하면 salt가 바뀌어 예전 키가 무효가 되므로,
+         하루 한 번(`hy.verify.v1`)만 보던 예전 방식은 그날의 두 번째 발행을 놓쳤다. */
       writeSession(pin);
       openApp();
+      verifyAll(pin).then(function (updated) {
+        store.set(KS.verify, todayStr());
+        refreshUpdated(updated);
+      }).catch(function () {});
     }).catch(function () { showLock(""); });
   }
 
@@ -488,9 +611,25 @@
     if (e.target && e.target.tagName === "IFRAME") {
       tweakFrame(e.target);
       var pane = e.target.closest(".pane");
-      if (pane) setTimeout(function () { healIfLocked(pane); }, 900);
+      if (!pane) return;
+      var id = pane.getAttribute("data-id");
+      healCount[id] = 0;
+      healing[id] = false;
+      watchFrame(pane);
+      setTimeout(function () { try { healIfLocked(pane); } catch (er) {} }, 700);
+      scheduleHeal(pane);
     }
   }, true);
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden || appEl.hidden) return;
+    healTotal = {};   /* 앱으로 돌아올 때마다 다시 시도할 여유를 준다 */
+    healPanes();
+  });
+  window.addEventListener("pageshow", function () {
+    if (!appEl.hidden) healPanes();
+  });
+
 
   init();
 })();
