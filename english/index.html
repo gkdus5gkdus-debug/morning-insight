@@ -222,6 +222,83 @@ details.scn>summary .m{margin-left:0;}
 .alt li{font-size:11px;color:#3f3f3d;line-height:1.55;padding:1px 0 1px 11px;position:relative;}
 .alt li:before{content:"→";position:absolute;left:0;color:var(--pale);font-size:9px;top:2px;}
 .mbars{background:#e2e5ec;}
+
+/* ── 게임 바 (오늘 목표 · STREAK · COMBO) ──────────────── */
+.gbar{padding:14px 18px 12px;border-bottom:1px solid var(--line);}
+.grow{display:flex;align-items:baseline;gap:12px;}
+.glab{font-size:11px;color:var(--muted);letter-spacing:-.01em;white-space:nowrap;}
+.glab b{font-size:13.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
+.glab.gsp{margin-left:auto;}
+.gtrack{position:relative;height:4px;background:#e2e5ec;margin-top:8px;}
+.gtrack i{display:block;height:100%;width:0;background:var(--navy);transition:width .28s;}
+.gnote{margin-top:6px;font-size:10px;line-height:1.5;color:var(--pale);letter-spacing:-.01em;}
+.gfoot{display:flex;gap:6px;margin-top:10px;}
+.gbtn{flex:1;border:1px solid var(--line);background:#fff;padding:8px 9px 7px;text-align:left;
+  font-size:12px;font-weight:700;color:var(--ink);letter-spacing:-.02em;}
+.gbtn:active{background:var(--cream);}
+.gbtn .s{display:block;font-size:9.5px;font-weight:400;color:var(--pale);margin-top:1px;letter-spacing:0;}
+
+/* ── 게임 무대 ────────────────────────────────────────── */
+.stage{padding:13px 18px 0;}
+.sh{display:flex;align-items:baseline;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--ink);}
+.sh .t{font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em;}
+.sh .n{margin-left:auto;font-size:10.5px;color:var(--pale);font-variant-numeric:tabular-nums;}
+.sh .x{flex:0 0 auto;border:1px solid var(--line);padding:3px 8px;font-size:10.5px;color:var(--muted);}
+.qbar{height:2px;background:#ecebe5;margin-top:10px;}
+.qbar i{display:block;height:100%;background:var(--ink);transition:width .2s;}
+.qcue{margin-top:14px;font-size:10px;letter-spacing:.08em;color:var(--pale);}
+.qraw{margin-top:5px;font-size:12px;line-height:1.6;color:#a9a7a0;text-decoration:line-through;text-decoration-color:#cfccc4;}
+.qsent{margin-top:6px;font-size:17px;line-height:1.62;color:var(--ink);font-weight:600;letter-spacing:-.015em;}
+.qsent b{color:var(--navy);font-weight:700;}
+.qsent .bk{display:inline-block;min-width:46px;border-bottom:1.5px solid var(--navy);color:var(--navy);
+  text-align:center;font-weight:700;line-height:1.2;}
+.qhint{margin-top:7px;font-size:11.5px;line-height:1.55;color:var(--muted);}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:14px;}
+.opt{display:flex;align-items:center;gap:9px;width:100%;padding:11px 12px;border:1px solid var(--line);
+  background:#fff;font-size:13.5px;line-height:1.45;color:var(--ink);text-align:left;letter-spacing:-.01em;}
+.opt .idx{flex:0 0 11px;font-size:9.5px;letter-spacing:.06em;color:var(--pale);}
+.opt:active{background:var(--cream);}
+.opt.on{border-color:var(--ink);background:var(--cream);}
+.opt.ok{border-color:var(--navy);background:var(--navy-soft);color:var(--navy);}
+.opt.ok .idx{color:var(--navy);}
+.opt.no{border-color:#eddad7;background:var(--red-soft);color:var(--red);}
+.opt.no .idx{color:var(--red);}
+.opt.dim{opacity:.55;}
+.qfoot{display:flex;justify-content:space-between;margin-top:12px;font-size:10.5px;color:var(--pale);}
+.qfoot b{color:var(--ink);font-variant-numeric:tabular-nums;}
+.fb{margin-top:12px;padding:10px 11px;background:var(--cream);border-left:2px solid var(--navy);}
+.fb.no{border-left-color:var(--red);}
+.fb .h{font-size:11px;font-weight:700;letter-spacing:.01em;color:var(--navy);}
+.fb.no .h{color:var(--red);}
+.fb .q{font-size:12px;line-height:1.6;color:var(--ink);margin-top:3px;}
+.fb .b{font-size:11px;line-height:1.6;color:#3f3f3d;margin-top:4px;}
+.fbt{display:flex;align-items:center;gap:8px;margin-top:10px;}
+.fbt .spk2{border:1px solid var(--line);padding:6px 10px;font-size:10.5px;color:var(--muted);background:#fff;}
+.fbt .spk2.on{background:var(--ink);color:#fff;border-color:var(--ink);}
+.fbt .mk-btn{margin-left:auto;}
+.res{margin-top:14px;border-top:1px solid var(--ink);padding-top:14px;}
+.res .big{font-size:34px;font-weight:700;line-height:1.1;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;}
+.res .big small{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0;}
+.res .new{display:inline-block;font-size:9px;letter-spacing:.14em;color:var(--navy);border:1px solid #d5dde8;padding:1px 6px;margin-left:7px;vertical-align:6px;}
+.res .sub{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.6;}
+.res .row{display:flex;gap:6px;margin-top:14px;}
+.res .row .mk-btn{flex:1;}
+
+/* ── 60초 매칭 ────────────────────────────────────────── */
+.mhud{display:flex;align-items:baseline;gap:12px;margin-top:12px;font-size:10.5px;color:var(--pale);}
+.mhud b{font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
+.mhud .macc{margin-left:auto;font-variant-numeric:tabular-nums;}
+.mtrack{position:relative;height:2px;background:#ecebe5;margin-top:7px;}
+.mtrack i{display:block;height:100%;width:100%;background:var(--navy);}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px;}
+.mcol{display:flex;flex-direction:column;gap:7px;min-width:0;}
+.mitem{display:flex;align-items:center;width:100%;min-height:50px;padding:9px 10px;border:1px solid var(--line);
+  background:#fff;font-size:12px;line-height:1.45;color:var(--ink);text-align:left;letter-spacing:-.01em;word-break:break-word;}
+.mitem .e{font-weight:700;}
+.mitem.sel{border-color:var(--ink);background:var(--cream);}
+.mitem.done{opacity:.28;border-style:dashed;}
+.mitem.bad{border-color:var(--red);color:var(--red);animation:mshake .3s;}
+@keyframes mshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px)}60%{transform:translateX(4px)}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </head>
@@ -262,6 +339,23 @@ details.scn>summary .m{margin-left:0;}
 
   <!-- ── 복습 ─────────────────────────────────────────── -->
   <section class="pane" id="paneCards" role="tabpanel">
+    <div class="gbar" id="gbar">
+      <div class="grow">
+        <span class="glab">오늘 <b id="gToday">0</b> / 10</span>
+        <span class="glab gsp">STREAK <b id="gStreak">0</b>일</span>
+        <span class="glab">COMBO <b id="gCombo">0</b></span>
+      </div>
+      <div class="gtrack"><i id="gFill"></i></div>
+      <p class="gnote" id="gNote">10장을 채우면 STREAK이 이어져요</p>
+      <div class="gfoot">
+        <button type="button" class="gbtn" data-g="quiz">빈칸 퀴즈<span class="s" id="gQuizSub">10문제</span></button>
+        <button type="button" class="gbtn" data-g="match">60초 매칭<span class="s" id="gMatchSub">BEST 0</span></button>
+      </div>
+    </div>
+
+    <div class="stage" id="stage" hidden></div>
+
+    <div id="home">
     <div class="duebox">
       <div class="top"><p class="big" id="dueN">0<small>장</small></p><p class="lab" id="dueLab">오늘 복습할 카드</p></div>
       <div class="stages">
@@ -299,6 +393,7 @@ details.scn>summary .m{margin-left:0;}
       <div class="acc-body"><button type="button" class="mk-btn line mini" id="resetBtn" style="margin-top:6px">학습 기록 초기화</button>
         <p class="note" style="padding-top:8px">카드 내용은 그대로이고, 이 브라우저의 복습 진도만 지워요.</p></div>
     </details>
+    </div>
   </section>
 
   <!-- ── 24주 플랜 ────────────────────────────────────── -->
@@ -842,6 +937,482 @@ details.scn>summary .m{margin-left:0;}
       }).join("");
   }
 
+  /* ── 게임: 오늘 목표 · STREAK · COMBO ───────────────── */
+  var GOAL = 10;
+  var GAME_STORE = "en.game.v1";
+  var game = { days: {}, combo: 0, bestCombo: 0, best60: 0 };
+  var gm = null, TERM_CACHE = null;
+
+  var PREP_SET = {}, BE_SET = {}, MODAL_SET = {}, HAVE_SET = {}, DO_SET = {};
+  ("in on at by to for with of from about into over as than during after before under through across " +
+   "against among within without until per since beside beyond toward towards off along around").split(" ")
+    .forEach(function (w) { PREP_SET[w] = 1; });
+  ("am is are was were").split(" ").forEach(function (w) { BE_SET[w] = 1; });
+  ("will would can could should may might must").split(" ").forEach(function (w) { MODAL_SET[w] = 1; });
+  ("have has had having").split(" ").forEach(function (w) { HAVE_SET[w] = 1; });
+  ("do does did doing").split(" ").forEach(function (w) { DO_SET[w] = 1; });
+  var POOL_PREP = {
+    "in": ["on", "at", "for", "with"], "on": ["in", "at", "about", "over"], "at": ["in", "on", "for", "to"],
+    "by": ["with", "for", "from", "to"], "to": ["for", "at", "into", "by"], "for": ["to", "of", "by", "with"],
+    "with": ["by", "for", "to", "of"], "of": ["from", "for", "in", "with"], "from": ["of", "by", "for", "to"],
+    "about": ["of", "on", "for", "with"], "into": ["in", "to", "on", "for"], "over": ["on", "in", "for", "above"],
+    "as": ["like", "than", "for", "with"], "than": ["then", "as", "that", "from"],
+    "during": ["for", "while", "in", "at"], "after": ["before", "since", "for", "in"],
+    "before": ["after", "until", "by", "for"], "under": ["below", "in", "on", "over"],
+    "through": ["by", "with", "across", "in"], "across": ["through", "over", "along", "in"],
+    "against": ["with", "for", "to", "from"], "among": ["between", "with", "in", "of"],
+    "within": ["in", "by", "for", "at"], "without": ["with", "by", "of", "for"],
+    "until": ["by", "to", "for", "since"], "per": ["for", "by", "in", "at"],
+    "since": ["from", "for", "after", "by"], "along": ["alongside", "across", "through", "by"],
+    "around": ["about", "over", "through", "in"], "off": ["of", "out", "from", "on"],
+    "toward": ["to", "for", "into", "at"], "towards": ["to", "for", "into", "at"],
+    "beside": ["next", "by", "near", "with"], "beyond": ["behind", "beside", "over", "past"]
+  };
+
+  function loadGame() {
+    var g = null;
+    try { g = JSON.parse(store(GAME_STORE) || "{}"); } catch (e) { g = null; }
+    game = (g && typeof g === "object") ? g : {};
+    if (!game.days || typeof game.days !== "object") game.days = {};
+    game.combo = 0;
+    game.bestCombo = game.bestCombo || 0;
+    game.best60 = game.best60 || 0;
+  }
+  function saveGame() {
+    var ks = Object.keys(game.days).sort();
+    while (ks.length > 120) { delete game.days[ks.shift()]; }
+    store(GAME_STORE, JSON.stringify({ days: game.days, combo: game.combo || 0,
+      bestCombo: game.bestCombo || 0, best60: game.best60 || 0 }));
+  }
+  function todayN() { return game.days[todayStr()] || 0; }
+  function streakCount() {
+    var t = todayStr(), d = ((game.days[t] || 0) >= GOAL) ? t : addDays(t, -1), n = 0;
+    while ((game.days[d] || 0) >= GOAL && n < 1200) { n++; d = addDays(d, -1); }
+    return n;
+  }
+  function renderGbar() {
+    if (!$("gToday")) return;
+    var n = todayN();
+    $("gToday").textContent = Math.min(n, GOAL);
+    $("gFill").style.width = Math.min(100, n / GOAL * 100) + "%";
+    $("gStreak").textContent = streakCount();
+    $("gCombo").textContent = game.combo || 0;
+    $("gNote").hidden = n > 0;
+    var due = dueList().length;
+    $("gQuizSub").textContent = due ? due + "장 대기 · 오답 복습" : "10문제 · 오답 복습";
+    $("gMatchSub").textContent = "BEST " + (game.best60 || 0);
+  }
+  function gameAnswer(ok) {
+    var t = todayStr();
+    if (ok) {
+      game.days[t] = (game.days[t] || 0) + 1;
+      game.combo = (game.combo || 0) + 1;
+      if (game.combo > (game.bestCombo || 0)) game.bestCombo = game.combo;
+    } else { game.combo = 0; }
+    saveGame(); renderGbar();
+  }
+
+  /* ── 퀴즈 만들기 ────────────────────────────────────── */
+  function escRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function wordOf(p) { return String(p).replace(/^[^A-Za-z']+|[^A-Za-z']+$/g, ""); }
+  function capIf(w, up) { w = String(w); return up ? w.charAt(0).toUpperCase() + w.slice(1) : w; }
+  function pickN(pool, n, exclude) {
+    var out = [], seen = {};
+    (exclude || []).forEach(function (x) { seen[String(x).toLowerCase()] = 1; });
+    var a = shuffled((pool || []).slice());
+    for (var i = 0; i < a.length && out.length < n; i++) {
+      var k = String(a[i]).toLowerCase();
+      if (!k || seen[k]) continue;
+      seen[k] = 1; out.push(a[i]);
+    }
+    return out;
+  }
+  function tokenSpan(s, i) {
+    var parts = String(s).split(" "), start = 0;
+    for (var k = 0; k < i && k < parts.length; k++) start += parts[k].length + 1;
+    var tok = parts[i] || "", w = wordOf(tok);
+    if (!w) return null;
+    var off = tok.indexOf(w);
+    if (off < 0) return null;
+    return { at: start + off, len: w.length, word: w };
+  }
+  function blankCands(s) {
+    var out = [], parts = String(s || "").split(" ");
+    for (var i = 0; i < parts.length; i++) {
+      var w = wordOf(parts[i]); if (!w) continue;
+      var lw = w.toLowerCase(), k = "";
+      if (PREP_SET[lw]) k = "prep";
+      else if (lw === "a" || lw === "an" || lw === "the") k = "art";
+      else if (BE_SET[lw] || MODAL_SET[lw] || HAVE_SET[lw] || DO_SET[lw]) k = "aux";
+      if (k) out.push({ i: i, w: w, lw: lw, k: k });
+    }
+    return out;
+  }
+  function optionsFor(kind, lw) {
+    var pool;
+    if (kind === "prep") pool = (POOL_PREP[lw] || []).concat(["in", "on", "at", "by", "to", "for", "with", "of", "from"]);
+    else if (kind === "art") pool = ["a", "an", "the", "some"];
+    else if (BE_SET[lw]) pool = ["am", "is", "are", "was", "were"];
+    else if (MODAL_SET[lw]) pool = ["will", "would", "can", "could", "should", "may", "might", "must"];
+    else if (HAVE_SET[lw]) pool = ["have", "has", "had", "having"];
+    else pool = ["do", "does", "did", "doing"];
+    return pickN(pool, 3, [lw]);
+  }
+  function makeQ(c, sentence, span, kind, hint, note, extraOpts) {
+    var word = span.word, up = /^[A-Z]/.test(word);
+    var raw = [word].concat((extraOpts || optionsFor(kind, word.toLowerCase())).map(function (x) { return capIf(x, up); }));
+    var uniq = [];
+    raw.forEach(function (x) {
+      if (!uniq.some(function (y) { return String(y).toLowerCase() === String(x).toLowerCase(); })) uniq.push(x);
+    });
+    if (uniq.length < 4) return null;
+    var o = shuffled(uniq.slice(0, 4));
+    return { card: c || null, kind: kind, sentence: sentence,
+      pre: sentence.slice(0, span.at), post: sentence.slice(span.at + span.len),
+      word: word, opts: o, ai: o.indexOf(word), hint: hint || "", note: note || "",
+      hear: (c && c.audio) ? c.audio : sentence };
+  }
+  function termPool() {
+    if (TERM_CACHE) return TERM_CACHE;
+    var seen = {}, out = [];
+    cards.forEach(function (c) {
+      var t = String(c.term || "").trim();
+      if (!t || t.length < 2 || t.length > 24) return;
+      var k = t.toLowerCase();
+      if (seen[k]) return;
+      seen[k] = 1; out.push(t);
+    });
+    TERM_CACHE = out;
+    return out;
+  }
+  function meanQ(c) {
+    var others = pickN(termPool(), 3, [String(c.en || "").trim()]);
+    if (others.length < 3) return null;
+    var o = shuffled([c.en].concat(others));
+    return { card: c, kind: "mean", prompt: c.ko, pre: "", post: "", word: c.en,
+      opts: o, ai: o.indexOf(c.en), hint: "", note: c.point || "", hear: c.audio || c.en };
+  }
+  function cardQ(c, kinds) {
+    var term = String(c.term || "").trim();
+    if (term && c.example) {
+      var m = new RegExp("(^|[^A-Za-z])(" + escRe(term) + ")(?=[^A-Za-z]|$)", "i").exec(c.example);
+      if (m) {
+        var at = m.index + m[1].length;
+        var others = pickN(termPool(), 3, [term]);
+        if (others.length === 3) {
+          var q = makeQ(c, c.example, { at: at, len: term.length, word: c.example.substr(at, term.length) },
+            "term", c.exampleKo || "", c.point || "", [term].concat(others));
+          if (q) return q;
+        }
+      }
+    }
+    var picks = [];
+    if (c.en) blankCands(c.en).forEach(function (b) { picks.push({ s: c.en, i: b.i, k: b.k, h: c.ko || "" }); });
+    if (c.example && c.example !== c.en) blankCands(c.example).forEach(function (b) { picks.push({ s: c.example, i: b.i, k: b.k, h: c.exampleKo || c.ko || "" }); });
+    if (picks.length) {
+      picks.sort(function (a, b) { return (kinds[a.k] || 0) - (kinds[b.k] || 0); });
+      var low = kinds[picks[0].k] || 0;
+      var avail = picks.filter(function (p) { return (kinds[p.k] || 0) === low; });
+      var p = avail[Math.floor(Math.random() * avail.length)];
+      var span = tokenSpan(p.s, p.i);
+      if (span) {
+        var bq = makeQ(c, p.s, span, p.k, p.h, c.point || "", null);
+        if (bq) return bq;
+      }
+    }
+    if (c.kind === "v" && c.ko && c.en) return meanQ(c);
+    return null;
+  }
+  function wordList(s) { return (String(s || "").match(/[A-Za-z']+/g) || []); }
+  /* 오문장 → 교정문에서 바뀐 자리를 찾아, 빈칸을 그 자리 근처에 낸다. */
+  function changedIdx(raw, ok) {
+    var a = wordList(raw).map(function (w) { return w.toLowerCase(); });
+    var b = wordList(ok).map(function (w) { return w.toLowerCase(); });
+    var n = a.length, m = b.length;
+    if (!n || !m || n > 60 || m > 60) return null;
+    var dp = [], i, j;
+    for (i = 0; i <= n; i++) { var row = []; for (j = 0; j <= m; j++) row.push(0); dp.push(row); }
+    for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--) {
+      dp[i][j] = (a[i] === b[j]) ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    }
+    var keep = [], x = 0, y = 0;
+    for (i = 0; i < m; i++) keep.push(false);
+    while (x < n && y < m) {
+      if (a[x] === b[y]) { keep[y] = true; x++; y++; }
+      else if (dp[x + 1][y] >= dp[x][y + 1]) x++; else y++;
+    }
+    var changed = [];
+    keep.forEach(function (k, idx) { if (!k) changed.push(idx); });
+    return changed.length ? changed : null;
+  }
+  function fixQ(f) {
+    var ok = String(f.ok || ""), raw = String(f.raw || "");
+    var cands = blankCands(ok);
+    if (!cands.length) return null;
+    var chosen = null;
+    var changed = raw ? changedIdx(raw, ok) : null;
+    if (changed) {
+      var map = {}, wi = -1;
+      ok.split(" ").forEach(function (tok, ti) { if (wordOf(tok)) { wi++; map[ti] = wi; } });
+      var bestD = 99;
+      cands.forEach(function (cd) {
+        var w = map[cd.i]; if (w === undefined) return;
+        var d = 99;
+        changed.forEach(function (ci) { d = Math.min(d, Math.abs(ci - w)); });
+        if (d < bestD) { bestD = d; chosen = cd; }
+      });
+      if (bestD > 3) chosen = null;
+    }
+    if (!chosen) chosen = cands[Math.floor(Math.random() * cands.length)];
+    var span = tokenSpan(ok, chosen.i);
+    if (!span) return null;
+    var q = makeQ(null, ok, span, chosen.k, "", f.why || "", null);
+    if (!q) return null;
+    q.raw = raw;
+    q.src = f.src || "";
+    q.hear = ok;
+    return q;
+  }
+  function buildRound() {
+    var due = dueList();
+    var rest = cards.filter(function (c) { return due.indexOf(c) < 0; });
+    var pool = shuffled(due.slice()).concat(shuffled(rest.slice()));
+    var qs = [], used = {}, kinds = {};
+    var fx = (D.analysis && D.analysis.fixes) ? D.analysis.fixes.slice() : [];
+    shuffled(fx);
+    var fxN = Math.min(3, fx.length);
+    for (var i = 0; i < fx.length && fxN > 0 && qs.length < 10; i++) {
+      var qf = fixQ(fx[i]);
+      if (qf) { qs.push(qf); fxN--; }
+    }
+    for (var j = 0; j < pool.length && qs.length < 10; j++) {
+      var c = pool[j];
+      if (!c || used[c.id]) continue;
+      var q = cardQ(c, kinds);
+      if (!q) continue;
+      used[c.id] = 1; qs.push(q); kinds[q.kind] = (kinds[q.kind] || 0) + 1;
+    }
+    return shuffled(qs);
+  }
+
+  /* ── 퀴즈 화면 ──────────────────────────────────────── */
+  function headHTML(t, m) {
+    return '<div class="sh"><span class="t">' + esc(t) + '</span><span class="n">' + esc(m) + "</span>" +
+      '<button type="button" class="x" data-gx="1">나가기</button></div>';
+  }
+  function bodyHTML(q, reveal) {
+    var h = "";
+    if (q.raw) h += '<p class="qcue">내가 말한 문장</p><p class="qraw">' + esc(q.raw) + "</p>";
+    if (q.kind === "mean") {
+      h += '<p class="qcue">뜻에 맞는 표현</p><p class="qsent">' + esc(q.prompt) + "</p>";
+      return h;
+    }
+    h += '<p class="qcue">' + (q.raw ? "고친 문장 · 빈칸" :
+      q.kind === "term" ? "빈칸에 들어갈 표현" :
+      q.kind === "prep" ? "빈칸에 들어갈 전치사" :
+      q.kind === "art" ? "빈칸에 들어갈 관사" : "빈칸에 들어갈 동사·조동사") + "</p>";
+    h += '<p class="qsent">' + esc(q.pre) +
+      (reveal ? "<b>" + esc(q.word) + "</b>" : '<span class="bk">___</span>') + esc(q.post) + "</p>";
+    if (q.hint) h += '<p class="qhint">' + esc(q.hint) + "</p>";
+    return h;
+  }
+  function optsHTML(q, picked, locked) {
+    return '<div class="opts">' + q.opts.map(function (x, i) {
+      var cls = "opt";
+      if (locked) { if (i === q.ai) cls += " ok"; else if (i === picked) cls += " no"; else cls += " dim"; }
+      else if (i === picked) cls += " on";
+      return '<button type="button" class="' + cls + '" data-o="' + i + '">' +
+        '<span class="idx">' + "ABCD".charAt(i) + "</span><span>" + esc(x) + "</span></button>";
+    }).join("") + "</div>";
+  }
+  function fbHTML(q, ok, last) {
+    var full = q.kind === "mean" ? q.hear : (q.pre + q.word + q.post);
+    return '<div class="fb' + (ok ? "" : " no") + '">' +
+      '<p class="h">' + (ok ? "정답" : "오답 · 정답은 " + esc(q.word)) + "</p>" +
+      '<p class="q">' + esc(full) + "</p>" +
+      (q.note ? '<p class="b">' + esc(q.note) + "</p>" : "") +
+      '<div class="fbt"><button type="button" class="spk2" data-hear="' + esc(q.hear) + '">영어로 듣기</button>' +
+      '<button type="button" class="mk-btn mini" data-gnext="1">' + (last ? "결과 보기" : "다음 문제") + "</button></div></div>";
+  }
+  function startQuiz() {
+    var qs = buildRound();
+    if (!qs.length) { toast("퀴즈로 낼 카드가 없어요"); return; }
+    if (gm && gm.timer) clearInterval(gm.timer);
+    gm = { mode: "quiz", qs: qs, i: 0, right: 0, wrong: [], picked: -1, locked: false, redo: false, timer: null };
+    $("home").hidden = true; $("stage").hidden = false;
+    renderQuiz();
+    $("subtabs").scrollIntoView({ block: "start" });
+  }
+  function renderQuiz() {
+    var q = gm.qs[gm.i];
+    if (!q) return quizEnd();
+    var n = gm.qs.length, i = gm.i, last = (i === n - 1);
+    var h = headHTML(gm.redo ? "오답 다시 풀기" : "빈칸 · 오문장 퀴즈", (i + 1) + " / " + n) +
+      '<div class="qbar"><i style="width:' + Math.round(i / n * 100) + '%"></i></div>' +
+      bodyHTML(q, gm.locked) + optsHTML(q, gm.picked, gm.locked) +
+      '<div class="qfoot"><span>정답 <b>' + gm.right + "</b></span><span>COMBO <b>" + (game.combo || 0) + "</b></span></div>";
+    if (gm.locked) h += fbHTML(q, gm.picked === q.ai, last);
+    $("stage").innerHTML = h;
+    renderGbar();
+  }
+  function answerQuiz(i) {
+    if (!gm || gm.mode !== "quiz" || gm.locked) return;
+    var q = gm.qs[gm.i]; if (!q) return;
+    var ok = (i === q.ai);
+    gm.locked = true; gm.picked = i;
+    if (ok) gm.right++; else gm.wrong.push(q);
+    if (q.card) { try { mark(q.card, ok); } catch (e) {} }
+    gameAnswer(ok);
+    renderQuiz();
+  }
+  function nextQuiz() {
+    if (!gm || gm.mode !== "quiz") return;
+    gm.i++; gm.locked = false; gm.picked = -1;
+    renderQuiz();
+  }
+  function quizEnd() {
+    var n = gm.qs.length, r = gm.right, w = gm.wrong.length;
+    var pct = n ? Math.round(r / n * 100) : 0;
+    $("stage").innerHTML = headHTML("빈칸 · 오문장 퀴즈", "결과") +
+      '<div class="res"><p class="big">' + r + "<small> / " + n + "</small></p>" +
+      '<p class="sub">정확도 ' + pct + "% · 최고 콤보 " + (game.bestCombo || 0) + " · 오늘 " + Math.min(todayN(), GOAL) + " / " + GOAL + "</p>" +
+      '<div class="row">' + (w ? '<button type="button" class="mk-btn" data-gredo="1">오답 다시 풀기 (' + w + ")" : "") +
+      '<button type="button" class="mk-btn ghost" data-gnew="1">한 번 더</button>' +
+      '<button type="button" class="mk-btn line" data-gx="1">복습으로</button></div></div>';
+    renderGbar(); renderDue(); renderChips(); renderDeck();
+  }
+  function redoQuiz() {
+    if (!gm || gm.mode !== "quiz" || !gm.wrong.length) return;
+    var qs = gm.wrong.map(function (q) {
+      var o = shuffled(q.opts.slice());
+      q.opts = o; q.ai = o.indexOf(q.word);
+      return q;
+    });
+    gm = { mode: "quiz", qs: shuffled(qs), i: 0, right: 0, wrong: [], picked: -1, locked: false, redo: true, timer: null };
+    renderQuiz();
+  }
+
+  /* ── 60초 매칭 ─────────────────────────────────────── */
+  function startMatch() {
+    var pool = cards.filter(function (c) {
+      return c.en && c.ko && c.lesson !== "mine" && String(c.en).length <= 32 && String(c.ko).length <= 40;
+    });
+    if (pool.length < 8) { toast("매칭에 쓸 카드가 부족해요"); return; }
+    if (gm && gm.timer) clearInterval(gm.timer);
+    gm = { mode: "match", pool: shuffled(pool.slice()), pi: 0, pairs: [], left: [], right: [], sel: null, bad: null,
+      score: 0, hits: 0, miss: 0, combo: 0, endAt: Date.now() + 60000, timer: null, over: false };
+    $("home").hidden = true; $("stage").hidden = false;
+    nextMatchRound();
+    gm.timer = setInterval(matchTick, 100);
+    $("subtabs").scrollIntoView({ block: "start" });
+  }
+  function nextMatchRound() {
+    var pairs = [], guard = 0;
+    while (pairs.length < 4 && guard++ < 500) {
+      if (gm.pi >= gm.pool.length) { gm.pool = shuffled(gm.pool.slice()); gm.pi = 0; }
+      var c = gm.pool[gm.pi++];
+      if (!c) break;
+      var dup = pairs.some(function (p) {
+        return String(p.en).toLowerCase() === String(c.en).toLowerCase() || p.ko === c.ko;
+      });
+      if (dup) continue;
+      pairs.push({ id: "p" + pairs.length + "-" + Math.random().toString(36).slice(2, 7), en: c.en, ko: c.ko, done: false });
+    }
+    gm.pairs = pairs; gm.left = shuffled(pairs.slice()); gm.right = shuffled(pairs.slice()); gm.sel = null; gm.bad = null;
+    renderMatch();
+  }
+  function renderMatch() {
+    if (!gm || gm.mode !== "match") return;
+    function item(p, side) {
+      var sel = gm.sel && gm.sel.side === side && gm.sel.pid === p.id;
+      var bad = gm.bad && gm.bad.indexOf(p.id) >= 0;
+      return '<button type="button" class="mitem' + (p.done ? " done" : "") + (sel ? " sel" : "") + (bad ? " bad" : "") +
+        '" data-side="' + side + '" data-pid="' + p.id + '"' + (p.done ? " disabled" : "") + ">" +
+        '<span class="' + (side === "l" ? "e" : "") + '">' + esc(side === "l" ? p.en : p.ko) + "</span></button>";
+    }
+    var left = Math.max(0, gm.endAt - Date.now());
+    var h = headHTML("60초 매칭", gm.sel ? "짝을 골라 주세요" : "영어 → 뜻") +
+      '<div class="mhud"><span><b id="mTime">' + Math.ceil(left / 1000) + '</b>초</span>' +
+      '<span>점수 <b>' + gm.score + "</b></span>" +
+      '<span>COMBO <b>' + gm.combo + "</b></span>" +
+      '<span class="macc">' + gm.hits + " / " + (gm.hits + gm.miss) + "</span></div>" +
+      '<div class="mtrack"><i id="mBar" style="width:' + Math.max(0, left / 600) + '%"></i></div>' +
+      '<div class="mt"><div class="mcol">' + gm.left.map(function (p) { return item(p, "l"); }).join("") + "</div>" +
+      '<div class="mcol">' + gm.right.map(function (p) { return item(p, "r"); }).join("") + "</div></div>";
+    $("stage").innerHTML = h;
+    renderGbar();
+  }
+  function matchTick() {
+    if (!gm || gm.mode !== "match") { if (gm && gm.timer) clearInterval(gm.timer); return; }
+    var left = Math.max(0, gm.endAt - Date.now());
+    var t = $("mTime"); if (t) t.textContent = Math.ceil(left / 1000);
+    var b = $("mBar"); if (b) b.style.width = Math.max(0, left / 600) + "%";
+    if (left <= 0) endMatch();
+  }
+  function matchPick(side, pid) {
+    if (!gm || gm.mode !== "match" || gm.over) return;
+    if (!gm.sel || gm.sel.side === side) { gm.sel = { side: side, pid: pid }; renderMatch(); return; }
+    var first = gm.sel.pid;
+    if (first === pid) {
+      gm.pairs.forEach(function (p) { if (p.id === pid) p.done = true; });
+      gm.hits++; gm.combo++;
+      if (gm.combo > (game.bestCombo || 0)) game.bestCombo = gm.combo;
+      gm.score += 10 + Math.min(gm.combo - 1, 5) * 2;
+      game.combo = gm.combo;
+      gm.sel = null; gm.bad = null;
+      gameAnswer(true);
+      renderMatch();
+      var all = gm.pairs.length && gm.pairs.every(function (p) { return p.done; });
+      if (all) setTimeout(function () { if (gm && gm.mode === "match" && !gm.over) nextMatchRound(); }, 240);
+    } else {
+      gm.miss++; gm.combo = 0; game.combo = 0; saveGame();
+      gm.bad = [first, pid]; gm.sel = null;
+      renderMatch();
+      setTimeout(function () { if (gm && gm.mode === "match" && !gm.over) { gm.bad = null; renderMatch(); } }, 320);
+    }
+  }
+  function endMatch() {
+    if (!gm || gm.mode !== "match" || gm.over) return;
+    clearInterval(gm.timer); gm.timer = null; gm.over = true;
+    var nb = gm.score > (game.best60 || 0);
+    if (nb) game.best60 = gm.score;
+    game.combo = 0; saveGame(); renderGbar();
+    var tries = gm.hits + gm.miss, acc = tries ? Math.round(gm.hits / tries * 100) : 0;
+    $("stage").innerHTML = headHTML("60초 매칭", "결과") +
+      '<div class="res"><p class="big">' + gm.score + (nb ? '<span class="new">BEST</span>' : "") + "</p>" +
+      '<p class="sub">맞은 쌍 ' + gm.hits + " · 정확도 " + acc + "% · 최고 " + game.best60 + "점</p>" +
+      '<div class="row"><button type="button" class="mk-btn" data-gnew="1">다시 하기</button>' +
+      '<button type="button" class="mk-btn line" data-gx="1">복습으로</button></div></div>';
+  }
+  function leaveGame() {
+    if (gm && gm.timer) clearInterval(gm.timer);
+    gm = null;
+    $("stage").hidden = true; $("stage").innerHTML = "";
+    $("home").hidden = false;
+    renderGbar(); renderDue(); renderChips(); renderDeck();
+  }
+  function startGame(kind) {
+    if (gm && gm.timer) clearInterval(gm.timer);
+    if (rev && rev.on) { rev.on = false; }
+    if (kind === "match") startMatch(); else startQuiz();
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    if (b.getAttribute("data-g")) { startGame(b.getAttribute("data-g")); return; }
+    if (b.getAttribute("data-gx")) { leaveGame(); return; }
+    if (b.getAttribute("data-gnext")) { nextQuiz(); return; }
+    if (b.getAttribute("data-gredo")) { redoQuiz(); return; }
+    if (b.getAttribute("data-gnew")) { if (gm && gm.mode === "match") startMatch(); else startQuiz(); return; }
+    var o = b.getAttribute("data-o");
+    if (o !== null && gm && gm.mode === "quiz") { answerQuiz(Number(o)); return; }
+    var side = b.getAttribute("data-side");
+    if (side && gm && gm.mode === "match") { matchPick(side, b.getAttribute("data-pid")); return; }
+    var hear = b.getAttribute("data-hear");
+    if (hear) { speak(hear, b); return; }
+  });
+
   /* ── 탭 ───────────────────────────────────────────── */
   function setPane(id, save) {
     if (PANES.indexOf(id) < 0) id = "cards";
@@ -957,13 +1528,13 @@ details.scn>summary .m{margin-left:0;}
   function boot(data) {
     D = data; cards = (data.cards || []).slice(); lessons = data.lessons || [];
     byId = {}; lessons.forEach(function (l) { byId[l.id] = l; });
-    loadState(); loadMine(); buildMine(); loadView();
+    loadState(); loadMine(); buildMine(); loadView(); loadGame();
     $("kicker").textContent = String((data.meta && data.meta.school) || "").toUpperCase() + " · " + (data.diagnosis ? data.diagnosis.level : "");
     $("sPlan").textContent = data.diagnosis ? data.diagnosis.cefr : "진단";
     $("sTalk").textContent = data.interview.length + "개";
     $("foot").innerHTML = "MOTIF · 영어 · 수업 노트 " + ((data.meta && data.meta.lesson_count) || 0) + "회 · 카드 " + cards.length +
       "장 · 녹음 분석 " + (data.analysis ? data.analysis.sessions : 0) + "회.<br>복습 진도는 이 기기에만 저장됩니다.";
-    renderDue(); renderChips(); renderDeck(); renderMine(); renderNotes();
+    renderDue(); renderChips(); renderDeck(); renderMine(); renderNotes(); renderGbar();
     renderInterview(); renderTravel(); renderTrip();
     renderDiag(); renderAnalysis(); renderRoutine(); renderRoad();
     setPane(store(TAB_STORE) || "cards", false);
