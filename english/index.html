@@ -1504,7 +1504,7 @@ details.scn>summary .m{margin-left:0;}
     if (pane) { setPane(pane); return; }
   });
   document.addEventListener("keydown", function (e) {
-    if ($("app").hidden || rev.on) return;
+    if ($("app").hidden || rev.on || gm) return;
     if ($("paneCards").hidden) return;
     if (e.key === "ArrowRight") { if (view.idx < view.list.length - 1) { view.idx++; renderDeck(); } }
     if (e.key === "ArrowLeft") { if (view.idx > 0) { view.idx--; renderDeck(); } }
