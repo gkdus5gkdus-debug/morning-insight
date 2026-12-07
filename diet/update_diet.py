@@ -191,7 +191,7 @@ def parse_checks(raw):
             elif "완료" in v or "달성" in v:
                 out["workout"] = "완료"   # 예전 기록 호환용(선택지에서는 뺐다)
         elif "단백질" in t:
-            if "미달" in t or "부족" in t or "아직" in t:
+            if "미달" in t or "부족" in t or "아직" in t or "진행" in t:
                 out["protein"] = "아직"
             elif "완료" in t or "달성" in t or "충족" in t:
                 out["protein"] = "완료"
