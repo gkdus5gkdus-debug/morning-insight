@@ -52,7 +52,7 @@ fetch('index.html?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { r
   if (i < 0 || e < 0) { document.getElementById('dbg').textContent = 'start block not found'; return; }
   var h = txt.slice(0, i) + '(function start(){ boot(TEST); })();\n' + txt.slice(e + '  })();\n'.length);
   h = h.replace('<script>', '<script>var TEST=' + JSON.stringify(DATA) +
-    ';window.__err=[];window.addEventListener("error",function(ev){window.__err.push(String(ev.message));});</script><script>');
+    ';window.__err=[];window.addEventListener("error",function(ev){window.__err.push(String(ev.message));});<\/script><script>');
   h = h.replace('<head>', '<head><base href="' + location.href.replace(/_qa\.html.*$/, '') + '">');
   var fr = document.getElementById('fr');
   fr.srcdoc = h;
