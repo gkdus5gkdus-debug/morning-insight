@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<title>QA · English game harness</title>
+<style>
+  html,body{margin:0;background:#e8e6e1;font:12px/1.5 -apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;}
+  #wrap{display:flex;align-items:flex-start;gap:14px;padding:10px;}
+  iframe{width:390px;height:830px;border:0;background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.15);}
+  #dbg{white-space:pre-wrap;font:11px/1.45 ui-monospace,monospace;color:#333;max-width:460px;margin:0;}
+</style></head>
+<body>
+<!-- 검증용 임시 페이지: 실제 영어 탭 HTML을 받아 가짜 카드로만 돌린다. 개인 데이터·비밀번호 없음. -->
+<div id="wrap"><iframe id="fr" title="qa"></iframe><pre id="dbg">loading…</pre></div>
+<script>
+var DATA = {
+  meta: { school: 'Pagoda ONE', lesson_count: 9 },
+  content_version: 'qa',
+  lessons: [{ id: '2026-12-01', label: '12/01', weekday: '화', topic: '업무 표현', teacher: 'Patrick',
+    grammar: [{ en: "I'll have it done by the end of this week.", ko: '이번 주 말까지 끝내 놓을게요.', point: 'by + 시점' }],
+    vocab: [{ term: 'follow up', ko: '후속 조치하다', example: "I'll follow up with the vendor tomorrow.", exampleKo: '내일 업체에 후속 연락할게요.', note: 'follow up with + 사람' }],
+    pron: [], summary: ['시제는 안정적이지만 전치사가 흔들렸습니다.'], weak: [{ issue: '전치사', ex: 'on Monday morning' }], feedback: '다음 수업은 회의 표현.' }],
+  cards: [
+    { id: 'g1', lesson: '2026-12-01', kind: 'g', front: "'이번 주 말까지 끝낼게요'", en: "I'll have it done by the end of this week.", ko: '이번 주 말까지 끝내 놓을게요.', point: 'by + 시점 = 그때까지 완료. in은 기간 안에.', term: '', example: '', exampleKo: '', audio: "I'll have it done by the end of this week.", added: '2026-12-01' },
+    { id: 'g2', lesson: '2026-12-01', kind: 'g', front: "'월요일 아침에 짧게 맞춰요'", en: 'We usually have a quick sync on Monday mornings.', ko: '보통 월요일 아침에 짧게 맞춰요.', point: 'on + 요일·날짜.', term: '', example: '', exampleKo: '', audio: 'We usually have a quick sync on Monday mornings.', added: '2026-12-01' },
+    { id: 'g3', lesson: '2026-12-01', kind: 'g', front: "'고객이 수정된 자료를 요청했어요'", en: 'The client asked for a revised deck before the meeting.', ko: '고객이 회의 전에 수정된 자료를 요청했어요.', point: 'ask for + 명사(요청).', term: '', example: '', exampleKo: '', audio: 'The client asked for a revised deck before the meeting.', added: '2026-12-01' },
+    { id: 'g4', lesson: '2026-12-01', kind: 'g', front: "'부록 숫자는 제가 책임져요'", en: "I'm responsible for the numbers in the appendix.", ko: '부록의 숫자는 제가 책임지고 있어요.', point: 'be responsible for + 명사.', term: '', example: '', exampleKo: '', audio: "I'm responsible for the numbers in the appendix.", added: '2026-12-01' },
+    { id: 'g5', lesson: '2026-12-01', kind: 'g', front: "'이번 주에 여력이 없어요'", en: "I don't have the bandwidth this week.", ko: '이번 주에는 여력이 없어요.', point: 'bandwidth = 업무 여력.', term: '', example: '', exampleKo: '', audio: "I don't have the bandwidth this week.", added: '2026-12-01' },
+    { id: 'fix-1', lesson: 'fix', kind: 'g', front: "'야근 얘기'", en: "I don't want my working hours to be longer than usual.", ko: '업무 시간이 평소보다 길어지는 건 원하지 않아요.', point: 'want + 목적어 + to부정사.', term: '', example: "I don't mind busy weeks, but I don't want my working hours to be longer than usual.", exampleKo: '바쁜 주는 괜찮지만 업무 시간이 길어지는 건 싫어요.', audio: "I don't want my working hours to be longer than usual.", added: '2026-12-02' },
+    { id: 'v1', lesson: 'pack-verbs', kind: 'v', front: "'내일 후속 연락할게요'", en: 'follow up', ko: '후속 조치하다', point: 'follow up with + 사람.', term: 'follow up', example: "I'll follow up with the vendor tomorrow.", exampleKo: '내일 업체에 후속 연락할게요.', audio: "follow up. I'll follow up with the vendor tomorrow.", added: '2026-12-02' },
+    { id: 'v2', lesson: 'pack-verbs', kind: 'v', front: "'자료를 하나씩 짚어 설명할게요'", en: 'walk through', ko: '하나씩 짚어 설명하다', point: 'walk someone through something.', term: 'walk through', example: 'Let me walk you through the slides.', exampleKo: '제가 슬라이드를 하나씩 짚어 설명할게요.', audio: 'walk through. Let me walk you through the slides.', added: '2026-12-02' },
+    { id: 'v3', lesson: 'pack-verbs', kind: 'v', front: "'고객이 일정에 반대했어요'", en: 'push back', ko: '반대하다, 일정을 미루다', point: 'push back on + 명사.', term: 'push back', example: 'The client pushed back on the timeline.', exampleKo: '고객이 일정에 대해 반대 의견을 냈어요.', audio: 'push back. The client pushed back on the timeline.', added: '2026-12-02' },
+    { id: 'v4', lesson: 'pack-verbs', kind: 'v', front: "'5분 안에 마무리해요'", en: 'wrap up', ko: '마무리하다', point: 'wrap up = 마무리. 회의 끝에 자주 씁니다.', term: 'wrap up', example: "Let's wrap up in five minutes.", exampleKo: '5분 안에 마무리해요.', audio: "wrap up. Let's wrap up in five minutes.", added: '2026-12-02' },
+    { id: 'v5', lesson: 'pack-idioms', kind: 'v', front: "'이 건은 상부에 올려야 해요'", en: 'escalate', ko: '상부에 보고하다', point: 'escalate to + 사람.', term: 'escalate', example: 'We should escalate this to the partner.', exampleKo: '이 건은 파트너에게 올려야 해요.', audio: 'escalate. We should escalate this to the partner.', added: '2026-12-02' },
+    { id: 'v6', lesson: 'pack-idioms', kind: 'v', front: "'이번 단계에서는 범위 밖이에요'", en: 'out of scope', ko: '업무 범위 밖', point: 'in scope / out of scope.', term: 'out of scope', example: "That's out of scope for this phase.", exampleKo: '이번 단계에서는 범위 밖이에요.', audio: "out of scope. That's out of scope for this phase.", added: '2026-12-02' }
+  ],
+  diagnosis: { level: 'LV 05', cefr: 'B1–B2', label: 'Intermediate', tester: 'Patrick', date: '2026-10-24', summary: '회화 자신감은 있지만 시제·전치사 정확도가 과제입니다.', metrics: [{ name: 'Grammar', now: 'Basic', goal: 'Good', pct: 40, target: 80 }, { name: 'Fluency', now: 'Basic', goal: 'Good', pct: 45, target: 80 }], toeic: '800', actfl: 'Intermediate High' },
+  analysis: { sessions: 7, hours: 3.5, stats: [{ k: '평균 발화', v: '12.0단어' }, { k: '턴', v: '175' }], note: '7회 녹음을 분석한 결과입니다.', habits: [{ t: '시제 흔들림', b: '과거를 말할 때 현재형이 섞입니다.', q: 'Yesterday I go to the office.' }], fixes: [
+    { raw: "I don't want my work time is longer.", ok: "I don't want my working hours to be longer than usual.", why: "want는 'want + 목적어 + to부정사'. work time은 working hours로 굳어진 표현입니다.", src: '12/01 수업 05:10' },
+    { raw: "I'm not agree with this plan.", ok: "I don't agree with this plan.", why: 'agree는 동사라서 be동사와 함께 쓰지 않습니다.', src: '12/01 수업 12:40' },
+    { raw: 'We discussed about the budget.', ok: 'We discussed the budget.', why: 'discuss는 타동사라 about을 쓰지 않습니다.', src: '12/02 수업 03:15' }
+  ] },
+  routines: [{ day: 'MON', title: '10분 복습', body: '오늘 카드 10장.' }],
+  plan_start: '2026-11-06',
+  plan: [{ phase: 'Phase 1', title: '기초 정확도', weeks: 'W1–W8', cefr: 'B1', goal: '시제·전치사를 고정합니다.', tasks: ['매일 10장 복습'], check: '자기소개 70초' }],
+  interview: [{ id: 'iv1', title: '자기소개 30초', who: 'Maya (US)', cat: 'interview', ko: '자기소개', ctx: '면접 첫 질문입니다.', structure: '현재 → 성과 → 지원 동기', turns: [{ sp: 'Maya', en: 'Tell me about yourself.', ko: '자기소개 해 주세요.' }, { sp: 'You', en: "I'm a manager at a consulting firm.", ko: '컨설팅 회사 매니저입니다.' }], model: { en: "I'm a manager at a consulting firm in Seoul.", ko: '서울 컨설팅 회사 매니저입니다.' }, phrases: [{ en: 'I specialize in', ko: '~을 전문으로 합니다' }] }],
+  travel: { note: '여행 회화', units: [{ id: 'tr1', city: 'LA', title: '카페 주문', who: 'Jade (AU)', ctx: '주문할 때', idioms: [{ en: 'for here', ko: '매장에서 먹고요' }] }], free: { title: '프리토킹', who: 'Sam (US)', ctx: '자유 대화' } },
+  trip: { note: '2027-01-11 ~ 01-26', items: [{ t: 'ESTA', b: '승인 완료' }] }
+};
+fetch('index.html?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (txt) {
+  var i = txt.indexOf('(function start() {');
+  var endMark = '  })();\n})();';
+  var e = txt.indexOf(endMark, i);
+  if (i < 0 || e < 0) { document.getElementById('dbg').textContent = 'start block not found'; return; }
+  var h = txt.slice(0, i) + '(function start(){ boot(TEST); })();\n' + txt.slice(e + '  })();\n'.length);
+  h = h.replace('<script>', '<script>var TEST=' + JSON.stringify(DATA) +
+    ';window.__err=[];window.addEventListener("error",function(ev){window.__err.push(String(ev.message));});</script><script>');
+  h = h.replace('<head>', '<head><base href="' + location.href.replace(/_qa\.html.*$/, '') + '">');
+  var fr = document.getElementById('fr');
+  fr.srcdoc = h;
+  document.getElementById('dbg').textContent = 'injected ' + h.length + ' chars';
+}).catch(function (err) { document.getElementById('dbg').textContent = 'fetch failed ' + err; });
+
+window.__state = function () {
+  var fr = document.getElementById('fr'), d = fr.contentDocument;
+  if (!d || !d.getElementById('app')) return { ready: false };
+  var q = function (id) { var el = d.getElementById(id); return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : null; };
+  var stage = d.getElementById('stage');
+  return {
+    ready: true,
+    err: fr.contentWindow.__err || [],
+    appHidden: d.getElementById('app').hidden,
+    today: q('gToday'), streak: q('gStreak'), combo: q('gCombo'),
+    quizSub: q('gQuizSub'), matchSub: q('gMatchSub'),
+    due: q('dueN'),
+    stageHidden: stage.hidden,
+    stageText: stage.hidden ? '' : (stage.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 400),
+    opts: stage.hidden ? 0 : stage.querySelectorAll('[data-o]').length,
+    tiles: stage.hidden ? 0 : stage.querySelectorAll('[data-side]').length,
+    blank: stage.hidden ? false : !!stage.querySelector('.bk')
+  };
+};
+</script>
+</body></html>
