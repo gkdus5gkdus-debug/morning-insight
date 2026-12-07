@@ -281,8 +281,8 @@ details.scn>summary .m{margin-left:0;}
 .res .big small{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0;}
 .res .new{display:inline-block;font-size:9px;letter-spacing:.14em;color:var(--navy);border:1px solid #d5dde8;padding:1px 6px;margin-left:7px;vertical-align:6px;}
 .res .sub{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.6;}
-.res .row{display:flex;gap:6px;margin-top:14px;}
-.res .row .mk-btn{flex:1;}
+.res .row{display:flex;flex-direction:column;gap:6px;margin-top:14px;}
+.res .row .mk-btn{width:100%;}
 
 /* ── 60초 매칭 ────────────────────────────────────────── */
 .mhud{display:flex;align-items:baseline;gap:12px;margin-top:12px;font-size:10.5px;color:var(--pale);}
@@ -1297,7 +1297,7 @@ details.scn>summary .m{margin-left:0;}
     var pool = cards.filter(function (c) {
       return c.en && c.ko && c.lesson !== "mine" && String(c.en).length <= 32 && String(c.ko).length <= 40;
     });
-    if (pool.length < 8) { toast("매칭에 쓸 카드가 부족해요"); return; }
+    if (pool.length < 4) { toast("매칭에 쓸 단어 카드가 4장 이상 필요해요"); return; }
     if (gm && gm.timer) clearInterval(gm.timer);
     gm = { mode: "match", pool: shuffled(pool.slice()), pi: 0, pairs: [], left: [], right: [], sel: null, bad: null,
       score: 0, hits: 0, miss: 0, combo: 0, endAt: Date.now() + 60000, timer: null, over: false };
