@@ -949,7 +949,7 @@ details.scn>summary .m{margin-left:0;}
           base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
       });
   }
-  function loadDoc() { return fetch(SRC, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function loadDoc() { return fetch(SRC + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
   function decryptWith(key, doc) {
     return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(doc.cipher.iv), additionalData: new TextEncoder().encode(doc.cipher.aad) },
       key, b64ToBytes(doc.ct)).then(function (b) { return JSON.parse(new TextDecoder().decode(b)); });
