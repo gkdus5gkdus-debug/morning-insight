@@ -417,6 +417,11 @@ details.scn>summary .m{margin-left:0;}
       <summary class="sec"><span class="n">04</span>24주 로드맵<span class="r">W1–W24</span><i class="chev"></i></summary>
       <div class="acc-body" id="roadBody"></div>
     </details>
+
+    <details class="acc" id="secCall">
+      <summary class="sec"><span class="n">05</span>전화영어 규칙<span class="r">평일 15분</span><i class="chev"></i></summary>
+      <div class="acc-body" id="rulesBody"></div>
+    </details>
   </section>
 
   <!-- ── 회화·인터뷰 ──────────────────────────────────── -->
@@ -852,6 +857,20 @@ details.scn>summary .m{margin-left:0;}
         '<span class="m">' + esc(p.weeks) + (p.cefr ? " · " + esc(p.cefr) : "") + '</span><i class="chev"></i></summary><div class="sub-body">' + body +
         (p.check ? '<p class="wk">체크 · ' + esc(p.check) + "</p>" : "") + "</div></details>";
     }).join("");
+  }
+  function renderCallRules() {
+    var cw = curWeekNo(), cur = null;
+    (D.plan || []).forEach(function (p) {
+      (p.weekly || []).forEach(function (w) { if (w.w === cw) cur = w; });
+    });
+    var html = "";
+    if (cur) {
+      html += '<p class="note" style="padding-bottom:6px">이번 주 W' + cw + ' · ' + esc(cur.dates || "") + "</p>" +
+        '<p class="wg">' + esc(cur.theme) + '</p><p class="wf">' + esc(cur.goal) + "</p>";
+    }
+    html += '<p class="wl">평일 6단계 · 주말은 여행 회화 10분</p><ul>' +
+      (D.call_rules || []).map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul>";
+    $("rulesBody").innerHTML = html;
   }
 
   /* ── 회화·인터뷰 ───────────────────────────────────── */
@@ -1536,7 +1555,7 @@ details.scn>summary .m{margin-left:0;}
       "장 · 녹음 분석 " + (data.analysis ? data.analysis.sessions : 0) + "회.<br>복습 진도는 이 기기에만 저장됩니다.";
     renderDue(); renderChips(); renderDeck(); renderMine(); renderNotes(); renderGbar();
     renderInterview(); renderTravel(); renderTrip();
-    renderDiag(); renderAnalysis(); renderRoutine(); renderRoad();
+    renderDiag(); renderAnalysis(); renderRoutine(); renderRoad(); renderCallRules();
     setPane(store(TAB_STORE) || "cards", false);
     $("lock").hidden = true; $("app").hidden = false;
   }
