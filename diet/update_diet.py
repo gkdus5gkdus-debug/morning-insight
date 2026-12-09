@@ -131,7 +131,8 @@ def parse_meal_body(raw):
     main, arrow, tail = body.partition("→")
     tail = tail if arrow else ""
 
-    chunks = [c for c in re.split(r"\s*\+\s*", main) if c.strip()]
+    # 메뉴 구분은 공백으로 둘러싼 ' + ' 만 인정한다 ("7g+" 처럼 수치 뒤에 붙은 + 는 이름의 일부)
+    chunks = [c for c in re.split(r"\s+\+\s+", main) if c.strip() and re.search(r"[0-9A-Za-z가-힣]", c)]
     items = [_parse_menu_chunk(c) for c in chunks]
 
     sub_kcal = _num(KCAL, tail) if tail else None
