@@ -208,6 +208,8 @@ def parse_checks(raw):
                 continue
             if "안 마" in t or "안마" in t or "비음주 완료" in t or "절제" in t or "없음" in t:
                 out["alcohol"] = "안 마심"
+            elif "미달" in t:
+                out["alcohol"] = "마심"      # '비음주 미달' = 술을 마신 날
             elif "마심" in t or "음주함" in t or "O" == t:
                 out["alcohol"] = "마심"
     return out
