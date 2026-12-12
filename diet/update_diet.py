@@ -297,7 +297,13 @@ def parse_coach_log(path):
             continue
 
         kcal = prot = None
-        if d["total"]:
+        # '**미확인** (권장 1,500 kcal · 단백질 목표 80g)' 처럼 누적값이 미확인인 날은
+        # 괄호 안의 목표 수치를 섭취량으로 읽지 않는다.
+        total_unknown = bool(d["total"]) and (
+            d["total"].replace("**", "").strip().startswith(EMPTY_WORDS)
+            or d["total"].split("(")[0].replace("**", "").strip().startswith(EMPTY_WORDS)
+        )
+        if d["total"] and not total_unknown:
             kcal = _num(KCAL, d["total"])
             prot = _num(PROT, d["total"])
 
